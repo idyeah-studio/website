@@ -44,7 +44,11 @@
         {
           "@type": "Brand",
           "name": "DIYA",
-          "url": "https://diya13.ai/"
+          "url": "https://diya13.ai/",
+          "sameAs": [
+            "https://github.com/idyeah-studio/diya",
+            "https://www.npmjs.com/package/create-diya"
+          ]
         }
       ],
       "hasOfferCatalog": {
@@ -63,7 +67,9 @@
       "image": "https://www.idyeah.studio/magazine/assets/vishal-seated.webp",
       "sameAs": [
         "https://www.linkedin.com/in/vishalme/",
-        "https://topmate.io/vishal_idyeah"
+        "https://topmate.io/vishal_idyeah",
+        "https://www.medium.com/@vishalme",
+        "https://www.instagram.com/vishal.captures"
       ]
     },
     {
@@ -100,11 +106,13 @@
       "itemListElement": [
         {
           "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": 950,
           "itemOffered": {
             "@type": "Service",
-            "@id": "https://www.idyeah.studio/practice#audit",
-            "name": "Audit",
-            "description": "Your product and brand reviewed through eight lenses: UX, Visual, Copy, Brand, Marketing, Industry, Buyer, and Investor.",
+            "@id": "https://www.idyeah.studio/practice#product-audit",
+            "name": "Product audit",
+            "description": "Your product or app reviewed through eight lenses: UX, Visual, Copy, Brand, Marketing, Industry, Buyer, and Investor. A written report in 2 to 3 days.",
             "serviceType": "Product and brand audit",
             "provider": {
               "@id": "https://www.idyeah.studio/#organization"
@@ -114,12 +122,86 @@
         },
         {
           "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": 1500,
           "itemOffered": {
             "@type": "Service",
-            "@id": "https://www.idyeah.studio/practice#design",
-            "name": "Design",
-            "description": "Apps, websites, and design systems ready for development; pitch decks, brand identity, and social presence.",
-            "serviceType": "Product design and storytelling",
+            "@id": "https://www.idyeah.studio/practice#brand-audit",
+            "name": "Brand audit",
+            "description": "Your product, website, deck and social presence reviewed through the same eight lenses. A written report in 5 to 7 days.",
+            "serviceType": "Product and brand audit",
+            "provider": {
+              "@id": "https://www.idyeah.studio/#organization"
+            },
+            "url": "https://www.idyeah.studio/practice"
+          }
+        },
+        {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 2500,
+            "priceCurrency": "USD"
+          },
+          "itemOffered": {
+            "@type": "Service",
+            "@id": "https://www.idyeah.studio/practice#product-design",
+            "name": "Product design",
+            "description": "Up to 8 screens for an app or website, designed in code, in 1 to 2 weeks.",
+            "serviceType": "Product design",
+            "provider": {
+              "@id": "https://www.idyeah.studio/#organization"
+            },
+            "url": "https://www.idyeah.studio/practice"
+          }
+        },
+        {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": 1500,
+          "itemOffered": {
+            "@type": "Service",
+            "@id": "https://www.idyeah.studio/practice#design-system",
+            "name": "Design system",
+            "description": "The reusable colours, type and components your developers build from, added to a product design project.",
+            "serviceType": "Product design",
+            "provider": {
+              "@id": "https://www.idyeah.studio/#organization"
+            },
+            "url": "https://www.idyeah.studio/practice"
+          }
+        },
+        {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": 1400,
+          "itemOffered": {
+            "@type": "Service",
+            "@id": "https://www.idyeah.studio/practice#pitch-deck-design",
+            "name": "Pitch deck design",
+            "description": "Up to 15 slides, with the story and the design, in 3 to 5 days.",
+            "serviceType": "Pitch deck design and storytelling",
+            "provider": {
+              "@id": "https://www.idyeah.studio/#organization"
+            },
+            "url": "https://www.idyeah.studio/practice"
+          }
+        },
+        {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 6000,
+            "priceCurrency": "USD"
+          },
+          "itemOffered": {
+            "@type": "Service",
+            "@id": "https://www.idyeah.studio/practice#brand-design",
+            "name": "Brand design",
+            "description": "Product, web, deck and social presence designed as one identity, in 3 to 4 weeks.",
+            "serviceType": "Brand identity design",
             "provider": {
               "@id": "https://www.idyeah.studio/#organization"
             },
