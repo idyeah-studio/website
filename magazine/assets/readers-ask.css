@@ -101,6 +101,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
  html.ask-live .ask-spread{padding:5.5dvh 0 5dvh}
  html.ask-live .ask-group h2{margin-bottom:3.6dvh}
  html.ask-live .ask-columns{row-gap:3.1dvh}
+ html.ask-live .ask-index{gap:.4dvh}
 }
 /* Short landscape phones. */
 @media(orientation:landscape) and (max-height:500px){
@@ -121,6 +122,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;te
  html.ask-live .ask-columns{column-gap:5vw}
  .ask-footer{font-size:10px;padding-bottom:2.4dvh}.ask-closing{font-size:12px}.ask-footer .folio{font-size:17px}
  .ask-back{font-size:11px}.ask-label{font-size:8px}
+ /* Six two-line questions still clear the footer. */
+ html.ask-live .ask-columns{row-gap:1.5dvh}
+ html.ask-live .ask-group h2{margin-bottom:2.2dvh}
+ html.ask-live .ask-item h3{font-size:min(12.5px,3.2dvh)}
+ .ask-question{padding:.42em .9em .5em}
 }
 /* Portrait phones and tablets: one reading column. */
 @media(max-width:1024px) and (orientation:portrait){
