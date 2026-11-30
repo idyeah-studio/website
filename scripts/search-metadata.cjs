@@ -94,7 +94,7 @@ function graphFor(route, title, description, source = '') {
   const url = origin + route;
   const pageId = `${url}#webpage`;
   const organization = {
-    '@type': 'Organization', '@id': organizationId, name: 'idyeah', url: `${origin}/`,
+    '@type': 'Organization', '@id': organizationId, name: 'idyeah', legalName: 'IDYeah Studio', alternateName: 'IDYeah Studio', url: `${origin}/`,
     description: 'Product Audit & Design Studio led by Vishal Mehta. Based in Cupertino, California, serving the San Francisco Bay Area and clients remotely.',
     logo: `${origin}/magazine/assets/wordmark-dark-flat.svg`,
     email: 'vishal@idyeah.studio', founder: { '@id': personId },
