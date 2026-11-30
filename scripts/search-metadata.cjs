@@ -13,11 +13,11 @@ const pages = { '/': '/magazine/index.html', ...publicPages,
 
 const copy = {
   '/': {
-    title: 'idyeah — Product Audit & Design Studio',
+    title: 'idyeah · Product Audit & Design Studio',
     description: 'Product audits and design, brand storytelling, and pitch decks by Vishal Mehta. Based in Cupertino, serving the Bay Area and clients remotely.',
   },
   '/inside': {
-    title: 'Inside idyeah — Product Audit & Design Studio',
+    title: 'Inside idyeah · Product Audit & Design Studio',
     description: 'Explore idyeah’s product audit and design practice, selected client work, independent products, and founder Vishal Mehta.',
   },
   '/practice': {
@@ -25,7 +25,7 @@ const copy = {
     description: 'Review your product and brand through eight lenses. Work with Vishal Mehta on apps, websites, design systems, brand identity, storytelling, and pitch decks.',
   },
   '/person': {
-    title: 'Vishal Mehta — Product Designer & Founder of idyeah',
+    title: 'Vishal Mehta · Product Designer & Founder of idyeah',
     description: 'Meet Vishal Mehta, founder of idyeah: a product designer and storyteller with twenty-five years of experience in product design, brands, and pitch decks.',
   },
   '/proof': {
@@ -33,19 +33,19 @@ const copy = {
     description: 'Selected work for Mosaix, Rialty, Ionate, SimComm, Configuratori, and FirecrackerPR: product audits, product design, brand communication, and pitch decks.',
   },
   '/proof/mosaix': {
-    title: 'Mosaix — Product Audit & Onboarding Design · idyeah',
+    title: 'Mosaix · Product Audit & Onboarding Design · idyeah',
     description: 'An audit and employee onboarding experience for Mosaix, from a new hire’s first day to the six-month journey. Explore the design, showreel, and client feedback.',
   },
   '/proof/rialty': {
-    title: 'Rialty — Real Estate Product & Brand Design · idyeah',
+    title: 'Rialty · Real Estate Product & Brand Design · idyeah',
     description: 'Web and mobile product design, brand identity, and communication for Rialty’s real estate experience. Explore the work, showreel, and founder feedback.',
   },
   '/proof/ionate': {
-    title: 'Ionate MIRA — Product Design & Storytelling · idyeah',
+    title: 'Ionate MIRA · Product Design & Storytelling · idyeah',
     description: 'Product design, naming, and storytelling for MIRA, Ionate’s legacy modernization agent. Explore the product film, design work, and CEO feedback.',
   },
   '/proof/simcomm': {
-    title: 'SimComm — Audit & Corporate Deck Design · idyeah',
+    title: 'SimComm · Audit & Corporate Deck Design · idyeah',
     description: 'A corporate deck shaped by an audit, making SimComm’s platform expertise clear. Explore the narrative, presentation design, and selected slides.',
   },
   '/proof/configuratori': {
@@ -53,10 +53,10 @@ const copy = {
     description: 'A B2B product audit for Configuratori across brand and experience. Explore the eight-lens review and why the recommendation was to realign, rather than rebuild.',
   },
   '/proof/firecracker': {
-    title: 'FirecrackerPR — Sales Pitch Deck Design · idyeah',
+    title: 'FirecrackerPR · Sales Pitch Deck Design · idyeah',
     description: 'A sales proposal for FirecrackerPR that puts their story and evidence in focus. Explore selected slides, the showreel, and feedback from CEO Edward Yang.',
   },
-  '/products/crit8': { title: 'Crit8 — Product & Website Audits · idyeah' },
+  '/products/crit8': { title: 'Crit8 · Product & Website Audits · idyeah' },
   '/products/diya': { title: 'DIYA · Components & Patterns in Code · idyeah' },
 };
 
@@ -103,14 +103,14 @@ function graphFor(route, title, description, source = '') {
     sameAs: ['https://x.com/idyeahstudio', 'https://github.com/idyeah-studio', 'https://idyeah.gumroad.com/', 'https://www.linkedin.com/company/idyeah-studio', 'https://www.crunchbase.com/organization/idyeah'],
     brand: [
       { '@type': 'Brand', name: 'Crit8', url: 'https://crit8.ai/' },
-      { '@type': 'Brand', name: 'DIYA', url: 'https://diya13.ai/' },
+      { '@type': 'Brand', name: 'DIYA', url: 'https://diya13.ai/', sameAs: ['https://github.com/idyeah-studio/diya', 'https://www.npmjs.com/package/create-diya'] },
     ],
   };
   const person = {
     '@type': 'Person', '@id': personId, name: 'Vishal Mehta', url: `${origin}/person`,
     jobTitle: 'Product designer and storyteller', worksFor: { '@id': organizationId },
     image: `${origin}/magazine/assets/vishal-seated.webp`,
-    sameAs: ['https://www.linkedin.com/in/vishalme/', 'https://topmate.io/vishal_idyeah'],
+    sameAs: ['https://www.linkedin.com/in/vishalme/', 'https://topmate.io/vishal_idyeah', 'https://www.medium.com/@vishalme', 'https://www.instagram.com/vishal.captures'],
   };
   const website = {
     '@type': 'WebSite', '@id': websiteId, name: 'idyeah', url: `${origin}/`,
@@ -132,22 +132,51 @@ function graphFor(route, title, description, source = '') {
   }
   if (route === '/practice') {
     const catalogId = `${url}#services`;
-    const service = (name, serviceDescription) => ({
-      '@type': 'Offer', itemOffered: {
-        '@type': 'Service', '@id': `${url}#${name.toLowerCase()}`,
-        name, description: serviceDescription, serviceType: name === 'Audit' ? 'Product and brand audit' : 'Product design and storytelling',
+    // Names, prices and timings mirror the visible Practice page and Readers Ask.
+    const offer = (name, serviceType, serviceDescription, price, from = false) => ({
+      '@type': 'Offer', priceCurrency: 'USD',
+      ...(from ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'USD' } } : { price }),
+      itemOffered: {
+        '@type': 'Service', '@id': `${url}#${name.toLowerCase().replace(/ /g, '-')}`,
+        name, description: serviceDescription, serviceType,
         provider: { '@id': organizationId }, url,
       },
     });
     graph.push({
       '@type': 'OfferCatalog', '@id': catalogId, name: 'Audit and Design',
       itemListElement: [
-        service('Audit', 'Your product and brand reviewed through eight lenses: UX, Visual, Copy, Brand, Marketing, Industry, Buyer, and Investor.'),
-        service('Design', 'Apps, websites, and design systems ready for development; pitch decks, brand identity, and social presence.'),
+        offer('Product audit', 'Product and brand audit', 'Your product or app reviewed through eight lenses: UX, Visual, Copy, Brand, Marketing, Industry, Buyer, and Investor. A written report in 2 to 3 days.', 950),
+        offer('Brand audit', 'Product and brand audit', 'Your product, website, deck and social presence reviewed through the same eight lenses. A written report in 5 to 7 days.', 1500),
+        offer('Product design', 'Product design', 'Up to 8 screens for an app or website, designed in code, in 1 to 2 weeks.', 2500, true),
+        offer('Design system', 'Product design', 'The reusable colours, type and components your developers build from, added to a product design project.', 1500),
+        offer('Pitch deck design', 'Pitch deck design and storytelling', 'Up to 15 slides, with the story and the design, in 3 to 5 days.', 1400),
+        offer('Brand design', 'Brand identity design', 'Product, web, deck and social presence designed as one identity, in 3 to 4 weeks.', 6000, true),
       ],
     });
     organization.hasOfferCatalog = { '@id': catalogId };
     page.mainEntity = { '@id': catalogId };
+  }
+  if (route === '/products/crit8') {
+    const softwareId = `${url}#software`;
+    page.mainEntity = { '@id': softwareId };
+    graph.push({
+      '@type': 'SoftwareApplication', '@id': softwareId, name: 'Crit8', url: 'https://crit8.ai/',
+      applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
+      description: 'An AI audit tool for products and websites. Add a URL or screenshots, choose a quick read or a full audit, and get findings ranked by severity through eight lenses: UX, Visual, Copy, Brand, Marketing, Industry, Buyer, and Investor.',
+      author: { '@id': personId }, publisher: { '@id': organizationId }, mainEntityOfPage: { '@id': pageId },
+    });
+  }
+  if (route === '/products/diya') {
+    const codeId = `${url}#software`;
+    page.mainEntity = { '@id': codeId };
+    graph.push({
+      '@type': 'SoftwareSourceCode', '@id': codeId, name: 'DIYA', url: 'https://diya13.ai/',
+      description: 'A free library for building React apps: 40+ components and patterns, and 30+ screens. MIT licensed, so the code is yours to own and change.',
+      codeRepository: 'https://github.com/idyeah-studio/diya', license: 'https://opensource.org/licenses/MIT',
+      runtimePlatform: 'React 18.3 and 19', isAccessibleForFree: true,
+      sameAs: ['https://www.npmjs.com/package/create-diya'],
+      author: { '@id': personId }, publisher: { '@id': organizationId }, mainEntityOfPage: { '@id': pageId },
+    });
   }
   if (route === '/proof') {
     page['@type'] = 'CollectionPage';
