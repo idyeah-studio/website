@@ -48,9 +48,11 @@ test('identity uses approved geography and verified profiles without private add
   assert.equal(organization.areaServed.name, 'San Francisco Bay Area');
   assert.ok(!('streetAddress' in organization.address));
   assert.ok(!('postalCode' in organization.address));
-  assert.deepEqual(organization.sameAs, ['https://x.com/idyeahstudio', 'https://github.com/idyeah-studio', 'https://idyeah.gumroad.com/']);
+  assert.equal(organization.name, 'idyeah');
+  assert.equal(organization.legalName, 'IDYeah Studio');
+  assert.deepEqual(organization.sameAs, ['https://x.com/idyeahstudio', 'https://github.com/idyeah-studio', 'https://idyeah.gumroad.com/', 'https://www.linkedin.com/company/idyeah-studio', 'https://www.crunchbase.com/organization/idyeah']);
   assert.deepEqual(organization.brand.map(item => item.url), ['https://crit8.ai/', 'https://diya13.ai/']);
-  assert.deepEqual(person.sameAs, ['https://www.linkedin.com/in/vishalme/', 'https://topmate.io/vishal_idyeah']);
+  assert.deepEqual(person.sameAs, ['https://www.linkedin.com/in/vishalme/', 'https://topmate.io/vishal_idyeah', 'https://www.medium.com/@vishalme', 'https://www.instagram.com/vishal.captures']);
   const book = schema(read('/magazine/vishal.html'))['@graph'].find(node => node['@type'] === 'Book');
   assert.equal(book.name, 'Design AI Alchemy');
   assert.equal(book.author['@id'], person['@id']);
@@ -61,7 +63,12 @@ test('identity uses approved geography and verified profiles without private add
 test('Practice and Proof describe existing services and real cases without fabricated SEO claims', () => {
   const practice = schema(read('/magazine/services.html'))['@graph'];
   const catalog = practice.find(node => node['@type'] === 'OfferCatalog');
-  assert.deepEqual(catalog.itemListElement.map(item => item.itemOffered.name), ['Audit', 'Design']);
+  assert.deepEqual(catalog.itemListElement.map(item => item.itemOffered.name),
+    ['Product audit', 'Brand audit', 'Product design', 'Design system', 'Pitch deck design', 'Brand design']);
+  // Prices mirror the visible Practice page: fixed prices, and "from" prices as a minimum.
+  assert.deepEqual(catalog.itemListElement.map(item => item.price ?? item.priceSpecification.minPrice), [950, 1500, 2500, 1500, 1400, 6000]);
+  const visible = read('/magazine/services.html');
+  for (const shown of ['$950', '$1,500', '$2,500', '$1,400', '$6,000']) assert.ok(visible.includes(shown), shown);
   const proof = schema(read('/magazine/proof.html'))['@graph'].find(node => node['@type'] === 'ItemList');
   assert.equal(proof.numberOfItems, 6);
   assert.deepEqual(proof.itemListElement.map(item => item.url), cases.map(item => `${origin}/proof/${item.slug}`));
@@ -71,6 +78,8 @@ test('Practice and Proof describe existing services and real cases without fabri
       // Question data is allowed only on Readers Ask, where every question is visible on the page.
       if (node['@type'] === 'FAQPage') assert.equal(source, '/magazine/readers-ask.html');
       for (const property of ['price', 'priceRange', 'aggregateRating', 'reviewRating', 'datePublished', 'foundingDate']) {
+        // A price is allowed only on Practice, where every price is visible on the page.
+        if (property === 'price' && source === '/magazine/services.html' && node['@type'] === 'Offer') continue;
         assert.ok(!(property in node), `${source}: ${property}`);
       }
     });
@@ -86,7 +95,7 @@ test('Practice and Proof describe existing services and real cases without fabri
 test('the descriptor changes everywhere it renders while the approved homepage share card remains', () => {
   for (const source of ['/magazine/index.html', '/magazine/inside.html']) {
     const html = read(source);
-    assert.match(html, /PRODUCT AUDIT &amp; DESIGN STUDIO/);
+    assert.match(html, /PRODUCT AUDIT <span class="cover-amp">&amp;<\/span> DESIGN STUDIO/);
     assert.match(html, /Product Audit &amp; Design Studio/);
     assert.ok(!/product (?:&amp;|and) brand design studio/i.test(html));
   }
