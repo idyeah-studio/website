@@ -12,8 +12,13 @@ Scores and progress are saved in that browser. **Resume celebration** continues 
 
 ## Content and maintenance
 
-`deck.json` contains the imported six-category board. `config.json` applies the selected clue changes, team defaults and optional Final Jeopardy settings. The final round is disabled. `media/source-manifest.json` records the original Keynote trims and replacement clip sources. Font licenses are included in `fonts/`.
+`deck.json` contains the imported six-category board. `config.json` applies the selected clue changes, team defaults and Final Round settings. The video finale unlocks after all 30 main-board clues have been marked played, including clues with no correct teams. Three screens each show four videos with a shared replacement soundtrack in a large 2×2 grid. Previous/Next switches screens and stops every video and audio element from the previous screen. Each screen has four different lead actors. Hover or keyboard focus shows Reveal & play; clicking plays the original song in that same quadrant. There are no dollar values, team choices or score panels in this round. Pause, replay and mute work across all four videos. Main-board scoring is unchanged. `media/source-manifest.json` records the original Keynote trims and replacement clip sources. Font licenses are included in `fonts/`.
 
 `games/sa-ks-jy.html` is the clean share entry point and must stay identical to `games/audio-jeopardy/index.html`. Its base URL loads the existing game assets and preserves saved games on the same domain.
 
-Preview from the repository root with `python3 scripts/preview.py --port 8772`, then open `/games/sa-ks-jy`. Validate with `node --test games/audio-jeopardy/intro-audio.test.mjs games/audio-jeopardy/engine.test.mjs scripts/magazine.test.cjs`, `cmp games/sa-ks-jy.html games/audio-jeopardy/index.html`, and `git diff --check`. Release through feature → develop → main pull requests; Vercel deploys main.
+Preview from the repository root with `python3 scripts/preview.py --port 8772`, then open `/games/sa-ks-jy`. Validate with `node --test games/audio-jeopardy/intro-audio.test.mjs games/audio-jeopardy/engine.test.mjs games/audio-jeopardy/final-round.test.mjs scripts/magazine.test.cjs`, `cmp games/sa-ks-jy.html games/audio-jeopardy/index.html`, and `git diff --check`. Release through feature → develop → main pull requests; Vercel deploys main.
+
+
+Final Round video sources, cue points and replacement audio are recorded in `config.json`. Clue/reveal MP4 pairs share the same video stream. Clue files have no audio stream; the grid uses one shared backing song. Reveal files contain the original audio. The desktop finale intentionally has no mobile layout.
+
+Local test: run `python3 scripts/preview.py --port 8779`, then open `http://localhost:8779/tmp/final-video-round/preview.html`. The untracked test launcher seeds 29 or 30 completed main clues only on that isolated local origin; the shipped game has no unlock bypass.
