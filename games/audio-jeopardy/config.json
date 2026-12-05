@@ -17,21 +17,21 @@
       "prompt": "MITHUN CHAKRABORTY",
       "answer": "Chori Chori Dil Tera",
       "answerAudio": {
-        "src": "media/actor-1000-mithun-vocal-reveal.mp3",
+        "src": "media/actor-1000-mithun-full-opening.mp3",
         "duration": 30.0,
         "loop": false
       },
-      "audioSource": "https://www.youtube.com/watch?v=xXp7NhVKypk&t=40"
+      "audioSource": "https://www.youtube.com/watch?v=xXp7NhVKypk&t=30.5"
     },
     "actress-800": {
       "prompt": "KAJOL",
       "answer": "Yeh Kaali Kaali Aankhen",
       "answerAudio": {
-        "src": "media/actress-800-kajol-reveal.mp3",
-        "duration": 29.962,
+        "src": "media/actress-800-kajol-full-opening.mp3",
+        "duration": 30.0,
         "loop": false
       },
-      "audioSource": "https://music.apple.com/us/album/ye-kaali-kaali-aankhen/1125936444?i=1125937054&uo=4"
+      "audioSource": "https://www.youtube.com/watch?v=KC-DuX51NY0&t=57.5"
     },
     "actor-800": {
       "prompt": "ANIL KAPOOR",

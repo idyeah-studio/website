@@ -1,6 +1,6 @@
 # Hai hukku, hai hukku.. with Shikha-Ajay
 
-An audio Jeopardy game for Shikha and Ajay’s 25th anniversary. The production URL is `https://idyeah.studio/games/audio-jeopardy`. This is a static page with local audio, images and fonts; no API keys or build step are required.
+An audio Jeopardy game for Shikha and Ajay’s 25th anniversary. The share URL is `https://www.idyeah.studio/games/sa-ks-jy`. This is a static page with local audio, images and fonts; no API keys or build step are required.
 
 ## Hosting a game
 
@@ -14,4 +14,6 @@ Scores and progress are saved in that browser. **Resume celebration** continues 
 
 `deck.json` contains the imported six-category board. `config.json` applies the selected clue changes, team defaults and optional Final Jeopardy settings. The final round is disabled. `media/source-manifest.json` records the original Keynote trims and replacement clip sources. Font licenses are included in `fonts/`.
 
-Preview from the repository root with `python3 scripts/preview.py --port 8772`, then open `/games/audio-jeopardy/`. Validate with `node --test games/audio-jeopardy/engine.test.mjs scripts/magazine.test.cjs` and `git diff --check`. Release through feature → develop → main pull requests; Vercel deploys main.
+`games/sa-ks-jy.html` is the clean share entry point and must stay identical to `games/audio-jeopardy/index.html`. Its base URL loads the existing game assets and preserves saved games on the same domain.
+
+Preview from the repository root with `python3 scripts/preview.py --port 8772`, then open `/games/sa-ks-jy`. Validate with `node --test games/audio-jeopardy/intro-audio.test.mjs games/audio-jeopardy/engine.test.mjs scripts/magazine.test.cjs`, `cmp games/sa-ks-jy.html games/audio-jeopardy/index.html`, and `git diff --check`. Release through feature → develop → main pull requests; Vercel deploys main.
