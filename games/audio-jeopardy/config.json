@@ -17,11 +17,11 @@
       "prompt": "MITHUN CHAKRABORTY",
       "answer": "Chori Chori Dil Tera",
       "answerAudio": {
-        "src": "media/actor-800-mithun-reveal.mp3",
-        "duration": 29.976,
+        "src": "media/actor-1000-mithun-vocal-reveal.mp3",
+        "duration": 30.0,
         "loop": false
       },
-      "audioSource": "https://music.apple.com/us/album/chori-chori-dil-tera/6820970302?i=6820970307&uo=4"
+      "audioSource": "https://www.youtube.com/watch?v=xXp7NhVKypk&t=40"
     },
     "actress-800": {
       "prompt": "KAJOL",
@@ -57,11 +57,11 @@
       "prompt": "CHURANA, ZINDAGI, AANA, DHEERE",
       "answer": "Dheere Dheere Se",
       "answerAudio": {
-        "src": "media/words-800-dheere-reveal.mp3",
-        "duration": 29.976,
+        "src": "media/words-800-dheere-vocal-reveal.mp3",
+        "duration": 30.0,
         "loop": false
       },
-      "audioSource": "https://music.apple.com/us/album/dheere-dhheere-se-meri-zindagi-mein-aana/1073377141?i=1073377447&uo=4"
+      "audioSource": "https://www.youtube.com/watch?v=pKsD2GiQhOo&t=25"
     },
     "words-1000": {
       "prompt": "KARTA, PAGAL, PYAAR, KITNA",
@@ -114,7 +114,14 @@
       "imageFit": "cover"
     },
     "picture-600": {
-      "imageFit": "cover"
+      "imageFit": "cover",
+      "answer": "Do Dil Mil Rahe Hain",
+      "answerAudio": {
+        "src": "media/picture-600-do-dil-vocal-reveal.mp3",
+        "duration": 30.0,
+        "loop": false
+      },
+      "audioSource": "https://www.youtube.com/watch?v=gmJW33derRY&t=24"
     },
     "situation-200": {
       "answer": "Aankh Mare",
@@ -124,6 +131,50 @@
         "loop": false
       },
       "audioSource": "https://www.youtube.com/watch?v=0h7PM11RKBU&t=58"
+    },
+    "actor-600": {
+      "answer": "O Laal Dupatte Wali",
+      "answerAudio": {
+        "src": "media/actor-600-govinda-vocal-reveal.mp3",
+        "duration": 30.0,
+        "loop": false
+      },
+      "audioSource": "https://www.youtube.com/watch?v=KsoQzS0B-go&t=13"
+    },
+    "actress-400": {
+      "answer": "Tumsa Koi Pyara",
+      "answerAudio": {
+        "src": "media/actress-400-karisma-vocal-reveal.mp3",
+        "duration": 30.0,
+        "loop": false
+      },
+      "audioSource": "https://www.youtube.com/watch?v=NtTcp7H_6cA&t=49"
+    },
+    "situation-400": {
+      "answer": "Sunn Sunn Barsaat",
+      "answerAudio": {
+        "src": "media/situation-400-barsaat-vocal-reveal.mp3",
+        "duration": 30.0,
+        "loop": false
+      }
+    },
+    "situation-600": {
+      "answer": "Saajan Ji Ghar Aaye",
+      "answerAudio": {
+        "src": "media/situation-600-saajanji-reveal.mp3",
+        "duration": 30.0,
+        "loop": false
+      },
+      "audioSource": "https://www.youtube.com/watch?v=1HDedvZwAwg&t=33"
+    },
+    "situation-800": {
+      "answer": "Bas Ek Sanam Chahiye",
+      "answerAudio": {
+        "src": "media/situation-800-bas-ek-sanam-reveal.mp3",
+        "duration": 30.0,
+        "loop": false
+      },
+      "audioSource": "https://www.youtube.com/watch?v=fBylcT-TWZw&t=74"
     }
   }
 }
