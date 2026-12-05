@@ -307,20 +307,6 @@
       "fadeOut": 1.2
     },
     {
-      "clueId": "actress-800",
-      "output": "media/actress-800-kajol-reveal.mp3",
-      "title": "Yeh Kaali Kaali Aankhen",
-      "artist": "Kumar Sanu & Anu Malik",
-      "album": "Baazigar (Original Motion Picture Soundtrack)",
-      "source": "https://music.apple.com/us/album/ye-kaali-kaali-aankhen/1125936444?i=1125937054&uo=4",
-      "sourceType": "Official Apple Music soundtrack preview",
-      "previewSource": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/eb/e9/23ebe9ea-dbdb-58a1-d66b-0e1a3cca467b/mzaf_17239813830135968173.plus.aac.p.m4a",
-      "startWithinPreview": 0,
-      "duration": 30,
-      "fadeIn": 0.12,
-      "fadeOut": 1.2
-    },
-    {
       "clueId": "words-200",
       "output": "media/words-200-tujhe-reveal.mp3",
       "title": "Tujhe Dekha To",
@@ -423,21 +409,6 @@
       "note": "Begins before the opening title line at 14.50 seconds."
     },
     {
-      "clueId": "actor-1000",
-      "output": "media/actor-1000-mithun-vocal-reveal.mp3",
-      "title": "Chori Chori Dil Tera",
-      "artist": "Kumar Sanu & Sujata Goswamy",
-      "album": "Phool Aur Angaar (1993)",
-      "source": "https://www.youtube.com/watch?v=xXp7NhVKypk",
-      "sourceType": "Shemaroo Filmi Gaane official song video",
-      "start": 40.0,
-      "end": 70.0,
-      "duration": 30,
-      "fadeIn": 0.08,
-      "fadeOut": 1.2,
-      "note": "Moves back from the previous excerpt to the complete preceding line at 40.80 seconds."
-    },
-    {
       "clueId": "actress-400",
       "output": "media/actress-400-karisma-vocal-reveal.mp3",
       "title": "Tumsa Koi Pyara",
@@ -526,6 +497,36 @@
       "fadeIn": 0.08,
       "fadeOut": 1.2,
       "note": "Begins immediately before the title line at 25.16 seconds, skipping the instrumental opening."
+    },
+    {
+      "clueId": "actor-1000",
+      "output": "media/actor-1000-mithun-full-opening.mp3",
+      "title": "Chori Chori Dil Tera",
+      "artist": "Kumar Sanu & Sujata Goswamy",
+      "album": "Phool Aur Angaar (1993)",
+      "source": "https://www.youtube.com/watch?v=xXp7NhVKypk",
+      "sourceType": "Shemaroo Filmi Gaane official song video",
+      "start": 30.5,
+      "end": 60.5,
+      "duration": 30,
+      "fadeIn": 0.08,
+      "fadeOut": 1.2,
+      "note": "Restores the first full Chori Chori title line, with extra lead-in ahead of its 34.32-second caption. Replaces the previous cue at 40 seconds; awaiting user listening approval."
+    },
+    {
+      "clueId": "actress-800",
+      "output": "media/actress-800-kajol-full-opening.mp3",
+      "title": "Yeh Kaali Kaali Aankhen",
+      "artist": "Kumar Sanu & Anu Malik",
+      "album": "Baazigar (1993)",
+      "source": "https://www.youtube.com/watch?v=KC-DuX51NY0",
+      "sourceType": "Ishtar Music official lyrical video",
+      "start": 57.5,
+      "end": 87.5,
+      "duration": 30,
+      "fadeIn": 0.08,
+      "fadeOut": 1.2,
+      "note": "Starts before the first full Yeh Kaali Kaali Aankhen title line. Official lyric frames show the line at approximately 60 seconds; awaiting user listening approval."
     }
   ],
   "customImages": [

@@ -9,15 +9,16 @@ const colors=['#e7c88b','#9ebbd5','#c6b6d4','#a4c3b1'];
 let deck, config, clues=[], game=null, screen='intro', setupNames=[], setupCount=3, selected=new Set(), currentMedia=null, finalWagers={}, finalRevealed=false, mute=false;
 try { mute=localStorage.getItem('hai-hukku-muted')==='true'; } catch {}
 let volume=1, soundSession=null;
-let introPaused=false;
-try { introPaused=sessionStorage.getItem('hai-hukku-intro-paused')==='true'; } catch {}
+// A new page load should try the intro again; Pause applies to this visit only.
+let introPaused=false, introNeedsGesture=false;
 try { const saved=Number(localStorage.getItem('hai-hukku-volume') ?? 1); if(Number.isFinite(saved))volume=Math.max(0,Math.min(1,saved)); } catch {}
 audio.muted=mute;audio.volume=volume;
 function notify(message){$('#status').textContent=message;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(game));}catch{notify('This browser cannot save progress. Keep this tab open to finish your game.');}}
-function stop(){audio.pause();audio.removeAttribute('src');audio.load();currentMedia=null;document.body.classList.remove('is-playing');}
-function rememberIntroPause(paused){introPaused=paused;try{sessionStorage.setItem('hai-hukku-intro-paused',String(paused));}catch{}}
-function pause(){if(screen==='intro')rememberIntroPause(true);audio.pause();syncAudio();}
+function stop(){audio.autoplay=false;audio.pause();audio.removeAttribute('src');audio.load();currentMedia=null;document.body.classList.remove('is-playing');}
+function rememberIntroPause(paused){introPaused=paused;}
+function isIntroMusic(){return !!deck&&currentMedia?.src===deck.intro.src;}
+function pause(){if(isIntroMusic()){rememberIntroPause(true);introNeedsGesture=false;}audio.autoplay=false;audio.pause();syncAudio();}
 function setText(selector,text){const element=$(selector);if(element&&element.textContent!==text)element.textContent=text;}
 function renderScores(){
   scoreboard.hidden=!game || ['intro','setup'].includes(screen);
@@ -28,7 +29,7 @@ function renderScores(){
 }
 function intro(){
   const done=game?Object.keys(game.awards).length:0;
-  return `<section class="intro"><div class="hero"><div class="hero-copy"><p class="eyebrow">25 years. One beautiful duet.</p><h1 class="hero-title"><span>Hai hukku,</span><span><em>hai hukku..</em></span><span class="host-line"><small>with</small> Shikha-Ajay</span></h1><p class="description">A night of timeless songs, shared memories,<br>and a little friendly competition.</p><div class="actions">${game&&done?`<button class="primary" data-action="resume">Resume celebration</button><button class="quiet" data-action="setup">New game</button>`:`<button class="primary" data-action="setup">Enter celebration</button>`}<button class="quiet" data-action="intro-audio" id="intro-audio">♫ Play Hai Hukku</button></div><p class="intro-audio-hint" id="intro-audio-hint" role="status" hidden>Your browser needs one click to start music. Press Play Hai Hukku.</p></div><div class="hero-art"><div class="halo" aria-hidden="true"></div><span class="sparkle s1" aria-hidden="true">✦</span><span class="sparkle s2" aria-hidden="true">✧</span><span class="sparkle s3" aria-hidden="true">✦</span><div class="anniversary-seal" aria-label="25 years together"><strong>25</strong><span>YEARS TOGETHER</span></div><img class="couple-avatar" src="media/shikha-ajay-comic.png" alt="Shikha and Ajay, illustrated together for their 25th anniversary"></div></div><footer class="intro-footer"><div class="jeopardy-note"><b>JEOPARDY</b><span>A musical celebration · Kumar Sanu edition</span></div><span class="edition">SIX CATEGORIES · THIRTY MEMORIES</span></footer></section>`;
+  return `<section class="intro"><div class="hero"><div class="hero-copy"><p class="eyebrow">25 years. One beautiful duet.</p><h1 class="hero-title"><span>Hai hukku,</span><span><em>hai hukku..</em></span><span class="host-line"><small>with</small> Shikha-Ajay</span></h1><p class="description">A night of timeless songs, shared memories,<br>and a little friendly competition.</p><div class="actions">${game&&done?`<button class="primary" data-action="resume">Resume celebration</button><button class="quiet" data-action="setup">New game</button>`:`<button class="primary" data-action="setup">Enter celebration</button>`}<button class="quiet" data-action="intro-audio" id="intro-audio">♫ Play Hai Hukku</button></div><p class="intro-audio-hint" id="intro-audio-hint" role="status" hidden>Click anywhere on the cover to start the music.</p></div><div class="hero-art"><div class="halo" aria-hidden="true"></div><div class="couple-glow" aria-hidden="true"></div><span class="sparkle s1" aria-hidden="true">✦</span><span class="sparkle s2" aria-hidden="true">✧</span><span class="sparkle s3" aria-hidden="true">✦</span><svg class="cover-heart heart-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><svg class="cover-heart heart-2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><svg class="cover-heart heart-3" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><div class="anniversary-seal" aria-label="25 years together"><strong>25</strong><span>YEARS TOGETHER</span></div><img class="couple-avatar" src="media/shikha-ajay-winter-dance.png" alt="Shikha and Ajay dancing in burgundy and camel winter outfits"></div></div><footer class="intro-footer"><div class="jeopardy-note"><b>JEOPARDY</b><span>A musical celebration · Kumar Sanu edition</span></div><span class="edition">SIX CATEGORIES · THIRTY MEMORIES</span></footer></section>`;
 }
 function setup(){return `<section class="setup"><div class="steps" aria-label="Step 2 of 3"><span></span><span class="active"></span><span></span></div><p class="eyebrow">THE GUEST LIST</p><h1>A little friendly competition.</h1><p class="description">Choose two, three or four teams, then give them names of their own.</p><form id="setup-form"><div class="setup-card"><fieldset class="team-count"><legend>Number of teams</legend><div class="choices">${[2,3,4].map(n=>`<button type="button" data-count="${n}" aria-pressed="${n===setupCount}">${n} teams</button>`).join('')}</div></fieldset><div class="name-grid">${Array.from({length:setupCount},(_,i)=>`<div class="name-field"><label for="name-${i}">TEAM ${i+1}</label><input id="name-${i}" name="team-${i}" maxlength="32" value="${escape(setupNames[i]||`Team ${i+1}`)}" autocomplete="off" required></div>`).join('')}</div></div><p class="description">The host can award each clue to more than one team. Scores stay visible throughout the game.</p><div class="actions"><button type="button" data-action="home">Back</button><button class="primary" type="submit">Let the music begin</button></div></form></section>`;}
 function board(){
@@ -50,16 +51,29 @@ function results(){
   return `<section class="results"><p class="eyebrow">${Object.keys(game.awards).length===30?'THE FINAL SCORES':'THE SCORES SO FAR'}</p><h1>A night to remember.</h1><p class="winner">${leaders.map(t=>escape(t.name)).join(' & ')} ${leaders.length>1?'are tied':'leads'} with ${money(best)}</p><div class="result-list">${rank.map((t,i)=>`<div class="rank"><span>${i+1}. ${escape(t.name)}</span><strong>${money(totals[t.id])}</strong></div>`).join('')}</div><div class="actions"><button class="primary" data-action="board">Back to board</button><button data-action="setup">New game</button></div></section>`;
 }
 function finalView(){return `<section class="setup"><p class="eyebrow">FINAL JEOPARDY</p><h1>${finalRevealed?'The final answer':'Write down your wager'}</h1>${finalRevealed?`<div class="setup-card"><h2>${escape(config.finalRound.answer)}</h2>${config.finalRound.audio?player():''}</div><h2>Which teams got it right?</h2>${picks()}<div class="actions"><button class="primary" data-action="settle-final">Settle wagers & show scores</button></div>`:`<p class="description">Each team can wager up to its current score. Correct answers win the wager; incorrect answers lose it.</p><form id="final-form"><div class="setup-card final-grid">${game.teams.map(t=>`<div><label for="wager-${t.id}">${escape(t.name)} · ${money(scores(game,clues)[t.id])}</label><input id="wager-${t.id}" name="${t.id}" type="number" min="0" max="${Math.max(0,scores(game,clues)[t.id])}" step="1" required value="0"></div>`).join('')}</div><button type="submit" class="primary">Show final question</button></form>`}<div class="actions" style="margin-top:20px"><button data-action="board">Back to board</button></div></section>`;}
-function render(){stop();document.body.dataset.screen=screen;main.innerHTML=({intro,setup,board,clue:clueView,results,final:finalView}[screen])();renderScores();main.focus({preventScroll:true});updateSound();if(screen==='intro'){setMedia(deck.intro);if(!introPaused)void play({autoplay:true});}if(screen==='clue'){const c=clues.find(c=>c.id===game.active);setMedia(game.revealed?c.answerAudio:c.clueAudio);}if(screen==='final'&&finalRevealed&&config.finalRound.audio)setMedia({src:config.finalRound.audio,loop:false});}
+function render(){
+  // Keep the intro on the same audio element through cover and team setup.
+  const keepIntro=['intro','setup'].includes(screen)&&isIntroMusic();
+  if(!keepIntro)stop();
+  document.body.dataset.screen=screen;main.innerHTML=({intro,setup,board,clue:clueView,results,final:finalView}[screen])();renderScores();main.focus({preventScroll:true});updateSound();
+  if(screen==='intro'){if(!keepIntro)setMedia(deck.intro);if(!introPaused&&audio.paused)void play({autoplay:true});}
+  if(screen==='setup'&&isIntroMusic()){
+    const button=document.createElement('button');button.type='button';button.className='quiet';button.dataset.action='intro-audio';button.id='intro-audio';
+    $('#setup-form .actions').append(button);
+  }
+  if(screen==='clue'){const c=clues.find(c=>c.id===game.active);setMedia(game.revealed?c.answerAudio:c.clueAudio);}
+  if(screen==='final'&&finalRevealed&&config.finalRound.audio)setMedia({src:config.finalRound.audio,loop:false});
+  syncAudio();
+}
 function setMedia(media){
   if(!media)return;
   currentMedia=media;audio.src=new URL(media.src,import.meta.url).href;audio.loop=!!media.loop;audio.muted=mute;audio.volume=volume;audio.load();syncAudio();
 }
 async function play({autoplay=false}={}){
   if(!audio.getAttribute('src'))return;
-  if(screen==='intro'&&!autoplay)rememberIntroPause(false);
-  try{await audio.play();if($('#intro-audio-hint'))$('#intro-audio-hint').hidden=true;syncAudio();if(mute||volume===0)notify('Playback is muted. Use Check sound to turn the volume up.');}
-  catch(e){if(e.name==='AbortError')return;if(autoplay&&e.name==='NotAllowedError'&&screen==='intro'){if($('#intro-audio-hint'))$('#intro-audio-hint').hidden=false;syncAudio();return;}const message=e.name==='NotAllowedError'?'Press Play to allow audio in this browser.':'Audio could not start. Use Open audio separately to try the clip directly.';notify(message);if($('#playback-state'))$('#playback-state').textContent=message;}
+  if(isIntroMusic()&&!autoplay)rememberIntroPause(false);
+  try{await audio.play();if(isIntroMusic())introNeedsGesture=false;if($('#intro-audio-hint'))$('#intro-audio-hint').hidden=true;syncAudio();if(mute||volume===0)notify('Playback is muted. Use Check sound to turn the volume up.');}
+  catch(e){if(e.name==='AbortError')return;if(autoplay&&e.name==='NotAllowedError'&&isIntroMusic()){introNeedsGesture=!introPaused;if($('#intro-audio-hint'))$('#intro-audio-hint').hidden=false;syncAudio();return;}const message=e.name==='NotAllowedError'?'Press Play to allow audio in this browser.':'Audio could not start. Use Open audio separately to try the clip directly.';notify(message);if($('#playback-state'))$('#playback-state').textContent=message;}
 }
 function syncAudio(){
   $('#play')?.setAttribute('aria-label',audio.paused?'Play audio':'Pause audio');setText('#play',audio.paused?'▶ Play':'Ⅱ Pause');
@@ -74,6 +88,7 @@ function syncAudio(){
   if($('#open-audio')&&currentMedia)$('#open-audio').href=new URL(currentMedia.src,import.meta.url).href;
   setText('#sound-test',soundSession?.tested&&!audio.paused?'Pause test song':'Test question audio');
   document.body.classList.toggle('is-playing',!audio.paused);
+  document.body.classList.toggle('intro-dancing',isIntroMusic()&&!audio.paused&&!audio.ended&&!mute&&volume>0);
 }
 function updateSound(){$('#sound').textContent=mute?'Unmute':'Mute';$('#sound').setAttribute('aria-pressed',String(mute));$('#sound').setAttribute('aria-label',mute?'Unmute audio':'Mute audio');}
 function saveSound(){audio.muted=mute;audio.volume=volume;if($('#volume'))$('#volume').value=String(mute?0:Math.round(volume*100));if($('#volume-label'))$('#volume-label').textContent=`${mute?0:Math.round(volume*100)}%`;try{localStorage.setItem('hai-hukku-muted',String(mute));localStorage.setItem('hai-hukku-volume',String(volume));}catch{}updateSound();syncAudio();}
@@ -91,7 +106,7 @@ main.addEventListener('click',async e=>{
   if(button.dataset.count){setupNames=Array.from({length:setupCount},(_,i)=>$(`#name-${i}`).value).concat(setupNames.slice(setupCount));setupCount=Number(button.dataset.count);render();return;}
   if(button.dataset.clue){game.active=button.dataset.clue;game.revealed=Object.hasOwn(game.awards,game.active);selected=new Set(game.awards[game.active]||[]);save();changeScreen('clue');if(clues.find(c=>c.id===game.active).clueAudio&&!game.revealed)await play();return;}
   const action=button.dataset.action;
-  if(action==='setup'){setupCount=config.defaultTeamCount;setupNames=[...config.defaultTeamNames];changeScreen('setup');}
+  if(action==='setup'){if(screen==='intro'&&!introPaused&&audio.paused)void play({autoplay:true});setupCount=config.defaultTeamCount;setupNames=[...config.defaultTeamNames];changeScreen('setup');}
   if(action==='home')changeScreen('intro');
   if(action==='resume'){selected=new Set(game.awards[game.active]||[]);changeScreen(game.active?'clue':'board');}
   if(action==='board'){game.active=null;game.revealed=false;save();changeScreen('board');}
@@ -127,6 +142,9 @@ dialog.addEventListener('click',async e=>{const action=e.target.closest('button'
 dialog.addEventListener('input',e=>{if(e.target.id==='volume'){volume=Number(e.target.value)/100;mute=volume===0;$('#volume-label').textContent=`${Math.round(volume*100)}%`;saveSound();}});
 dialog.addEventListener('close',()=>{if(soundSession?.tested){const previous=soundSession;stop();if(previous.media){setMedia(previous.media);audio.currentTime=previous.time;}}soundSession=null;});
 document.addEventListener('click',e=>{if(e.target.closest('a[target="_blank"]'))audio.pause();});
+document.addEventListener('click',e=>{
+  if(screen==='intro'&&introNeedsGesture&&!introPaused&&!dialog.open&&!e.target.closest('button,a,input,select,textarea'))void play({autoplay:true});
+});
 dialog.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='names-form'){game.teams.forEach(t=>t.name=e.target.elements[t.id].value.trim().slice(0,32)||t.name);save();dialog.close();render();notify('Team names updated.');}});
 $('#home').addEventListener('click',e=>{e.preventDefault();if(deck)changeScreen('intro');});
 $('#sound').addEventListener('click',()=>{mute=!mute;if(!mute&&volume===0)volume=1;saveSound();});
@@ -144,5 +162,8 @@ try{
   config.defaultTeamNames=Array.from({length:4},(_,i)=>config.defaultTeamNames?.[i]||`Team ${i+1}`);
   if(config.finalRound?.enabled&&(!config.finalRound.question?.trim()||!config.finalRound.answer?.trim()))config.finalRound.enabled=false;
   try{game=restoreGame(localStorage.getItem(KEY),clues);}catch{}
+  // Adopt the native intro player instead of pausing/reloading it on first render.
+  // This also preserves playback that began while the question data was loading.
+  if(audio.getAttribute('src')&&audio.src===new URL(deck.intro.src,import.meta.url).href){currentMedia=deck.intro;audio.loop=!!deck.intro.loop;}
   setupCount=config.defaultTeamCount;setupNames=[...config.defaultTeamNames];render();
-}catch(e){main.innerHTML=`<div class="error"><h1>The game couldn’t open.</h1><p>${escape(e.message)}</p><p>Reload this page to try again.</p></div>`;}
+}catch(e){stop();main.innerHTML=`<div class="error"><h1>The game couldn’t open.</h1><p>${escape(e.message)}</p><p>Reload this page to try again.</p></div>`;}
