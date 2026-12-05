@@ -1,4 +1,5 @@
-import {createGame, scores, award, undo, restoreGame, settleFinal} from './engine.mjs';
+import {createGame, scores, award, undo} from './engine.mjs';
+import {mainRoundComplete, finalSlidesFrom, restoreMainGame, createFinalPlayer} from './final-round.mjs';
 const $ = s => document.querySelector(s);
 const main=$('#main'), scoreboard=$('#scoreboard'), audio=$('#audio'), dialog=$('#dialog');
 const KEY='hai-hukku-game-v1';
@@ -6,9 +7,9 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const time=n=>`${Math.floor((n||0)/60)}:${String(Math.floor((n||0)%60)).padStart(2,'0')}`;
 const colors=['#e7c88b','#9ebbd5','#c6b6d4','#a4c3b1'];
-let deck, config, clues=[], game=null, screen='intro', setupNames=[], setupCount=3, selected=new Set(), currentMedia=null, finalWagers={}, finalRevealed=false, mute=false;
+let deck, config, mainClues=[], finalSlides=[], finalSlide=0, finalVideos=[], clues=[], game=null, screen='intro', setupNames=[], setupCount=3, selected=new Set(), currentMedia=null, mute=false;
 try { mute=localStorage.getItem('hai-hukku-muted')==='true'; } catch {}
-let volume=1, soundSession=null;
+let volume=1, soundSession=null, finalPlayer=null;
 // A new page load should try the intro again; Pause applies to this visit only.
 let introPaused=false, introNeedsGesture=false;
 try { const saved=Number(localStorage.getItem('hai-hukku-volume') ?? 1); if(Number.isFinite(saved))volume=Math.max(0,Math.min(1,saved)); } catch {}
@@ -21,7 +22,7 @@ function isIntroMusic(){return !!deck&&currentMedia?.src===deck.intro.src;}
 function pause(){if(isIntroMusic()){rememberIntroPause(true);introNeedsGesture=false;}audio.autoplay=false;audio.pause();syncAudio();}
 function setText(selector,text){const element=$(selector);if(element&&element.textContent!==text)element.textContent=text;}
 function renderScores(){
-  scoreboard.hidden=!game || ['intro','setup'].includes(screen);
+  scoreboard.hidden=!game || ['intro','setup','final'].includes(screen);
   if(scoreboard.hidden)return;
   const totals=scores(game,clues), high=Math.max(...Object.values(totals));
   scoreboard.style.setProperty('--teams',game.teams.length);scoreboard.classList.toggle('four',game.teams.length===4);
@@ -33,8 +34,8 @@ function intro(){
 }
 function setup(){return `<section class="setup"><div class="steps" aria-label="Step 2 of 3"><span></span><span class="active"></span><span></span></div><p class="eyebrow">THE GUEST LIST</p><h1>A little friendly competition.</h1><p class="description">Choose two, three or four teams, then give them names of their own.</p><form id="setup-form"><div class="setup-card"><fieldset class="team-count"><legend>Number of teams</legend><div class="choices">${[2,3,4].map(n=>`<button type="button" data-count="${n}" aria-pressed="${n===setupCount}">${n} teams</button>`).join('')}</div></fieldset><div class="name-grid">${Array.from({length:setupCount},(_,i)=>`<div class="name-field"><label for="name-${i}">TEAM ${i+1}</label><input id="name-${i}" name="team-${i}" maxlength="32" value="${escape(setupNames[i]||`Team ${i+1}`)}" autocomplete="off" required></div>`).join('')}</div></div><p class="description">The host can award each clue to more than one team. Scores stay visible throughout the game.</p><div class="actions"><button type="button" data-action="home">Back</button><button class="primary" type="submit">Let the music begin</button></div></form></section>`;}
 function board(){
-  const done=Object.keys(game.awards).length;
-  return `<section><div class="board-head"><div><p class="eyebrow">SHIKHA & AJAY · MUSICAL JEOPARDY</p><h1>The stage is yours.</h1></div><span class="round-count">${done} / 30 CLUES PLAYED</span></div><div class="board" aria-label="Jeopardy board">${deck.categories.map(c=>`<div class="category">${escape(c.title)}</div>`).join('')}${[0,1,2,3,4].map(row=>deck.categories.map(cat=>{const c=cat.clues[row],used=Object.hasOwn(game.awards,c.id);return `<button class="tile ${used?'used':''}" data-clue="${c.id}" aria-label="${escape(cat.title)}, ${money(c.value)}${used?', played — review award':''}" title="${escape(cat.title)} · ${money(c.value)}${used?' · Review award':''}">${used?'✓':money(c.value)}</button>`;}).join('')).join('')}</div><div class="board-tools"><p>${done===30?'The board is complete. Time to celebrate.':'Played clues stay available to review or correct.'}</p><div class="actions"><button class="quiet" data-action="undo" ${game.history.length?'':'disabled'}>↶ Undo last award</button><button class="quiet" data-action="names">Team names</button>${config.finalRound?.enabled&&!game.final?'<button class="quiet" data-action="final">Final Jeopardy</button>':''}<button class="${done===30?'primary':'quiet'}" data-action="results">${done===30?'See the winners':'View scores'}</button></div></div></section>`;
+  const done=mainClues.filter(c=>Object.hasOwn(game.awards,c.id)).length;
+  return `<section><div class="board-head"><div><p class="eyebrow">SHIKHA & AJAY · MUSICAL JEOPARDY</p><h1>The stage is yours.</h1></div><span class="round-count">${done} / ${mainClues.length} CLUES PLAYED</span></div><div class="board" aria-label="Jeopardy board">${deck.categories.map(c=>`<div class="category">${escape(c.title)}</div>`).join('')}${[0,1,2,3,4].map(row=>deck.categories.map(cat=>{const c=cat.clues[row],used=Object.hasOwn(game.awards,c.id);return `<button class="tile ${used?'used':''}" data-clue="${c.id}" aria-label="${escape(cat.title)}, ${money(c.value)}${used?', played — review award':''}" title="${escape(cat.title)} · ${money(c.value)}${used?' · Review award':''}">${used?'✓':money(c.value)}</button>`;}).join('')).join('')}</div><div class="board-tools"><p>${done===mainClues.length?'The board is complete. Time to celebrate.':'Played clues stay available to review or correct.'}</p><div class="actions"><button class="quiet" data-action="undo" ${game.history.length?'':'disabled'}>↶ Undo last award</button><button class="quiet" data-action="names">Team names</button>${finalVideos.length?`<button class="${mainRoundComplete(game,mainClues)?'primary':'quiet'}" data-action="final" ${mainRoundComplete(game,mainClues)?'':'disabled'} title="Complete all ${mainClues.length} main-board clues to unlock">${mainRoundComplete(game,mainClues)?'Final Round →':'Final Round · '+done+'/'+mainClues.length}</button>`:''}<button class="${done===mainClues.length?'primary':'quiet'}" data-action="results">${clues.every(c=>Object.hasOwn(game.awards,c.id))?'See the winners':'View scores'}</button></div></div></section>`;
 }
 function wave(){return `<div class="wave" aria-hidden="true">${[18,31,45,26,54,35,48,22,40,52,29,18].map((h,i)=>`<i style="--h:${h}px;--delay:${i*.06}s"></i>`).join('')}</div>`;}
 function player(){return `<div class="player"><div class="player-main"><button id="play" data-action="play" aria-label="Play audio">▶ Play</button><button data-action="replay" aria-label="Replay from the beginning">↺</button><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Audio position"><span id="audio-time" class="time">0:00 / 0:00</span><button class="loop" data-action="loop" aria-pressed="false">Loop</button></div><div class="player-footer"><span class="playback-state" id="playback-state" role="status">Ready to play</span><a id="open-audio" target="_blank" rel="noopener">Open audio separately</a></div></div>`;}
@@ -48,10 +49,32 @@ function clueView(){
 }
 function results(){
   const totals=scores(game,clues),rank=[...game.teams].sort((a,b)=>totals[b.id]-totals[a.id]);const best=totals[rank[0].id],leaders=rank.filter(t=>totals[t.id]===best);
-  return `<section class="results"><p class="eyebrow">${Object.keys(game.awards).length===30?'THE FINAL SCORES':'THE SCORES SO FAR'}</p><h1>A night to remember.</h1><p class="winner">${leaders.map(t=>escape(t.name)).join(' & ')} ${leaders.length>1?'are tied':'leads'} with ${money(best)}</p><div class="result-list">${rank.map((t,i)=>`<div class="rank"><span>${i+1}. ${escape(t.name)}</span><strong>${money(totals[t.id])}</strong></div>`).join('')}</div><div class="actions"><button class="primary" data-action="board">Back to board</button><button data-action="setup">New game</button></div></section>`;
+  return `<section class="results"><p class="eyebrow">${clues.every(c=>Object.hasOwn(game.awards,c.id))?'THE FINAL SCORES':'THE SCORES SO FAR'}</p><h1>A night to remember.</h1><p class="winner">${leaders.map(t=>escape(t.name)).join(' & ')} ${leaders.length>1?'are tied':'leads'} with ${money(best)}</p><div class="result-list">${rank.map((t,i)=>`<div class="rank"><span>${i+1}. ${escape(t.name)}</span><strong>${money(totals[t.id])}</strong></div>`).join('')}</div><div class="actions"><button class="primary" data-action="board">Back to board</button><button data-action="setup">New game</button></div></section>`;
 }
-function finalView(){return `<section class="setup"><p class="eyebrow">FINAL JEOPARDY</p><h1>${finalRevealed?'The final answer':'Write down your wager'}</h1>${finalRevealed?`<div class="setup-card"><h2>${escape(config.finalRound.answer)}</h2>${config.finalRound.audio?player():''}</div><h2>Which teams got it right?</h2>${picks()}<div class="actions"><button class="primary" data-action="settle-final">Settle wagers & show scores</button></div>`:`<p class="description">Each team can wager up to its current score. Correct answers win the wager; incorrect answers lose it.</p><form id="final-form"><div class="setup-card final-grid">${game.teams.map(t=>`<div><label for="wager-${t.id}">${escape(t.name)} · ${money(scores(game,clues)[t.id])}</label><input id="wager-${t.id}" name="${t.id}" type="number" min="0" max="${Math.max(0,scores(game,clues)[t.id])}" step="1" required value="0"></div>`).join('')}</div><button type="submit" class="primary">Show final question</button></form>`}<div class="actions" style="margin-top:20px"><button data-action="board">Back to board</button></div></section>`;}
+function finalView(){
+  return `<section class="final-lobby"><div class="final-head"><h1>Final Round <span class="final-page">${finalSlide+1} / ${finalSlides.length}</span></h1><div class="actions"><nav class="final-navigation" aria-label="Final Round slides"><button class="quiet" data-final-step="-1" aria-label="Previous Final Round slide" ${finalSlide===0?'disabled':''}>← Previous</button><button class="quiet" data-final-step="1" aria-label="Next Final Round slide" ${finalSlide===finalSlides.length-1?'disabled':''}>Next →</button></nav><button class="quiet" data-action="board">Main board</button><button class="quiet" data-action="final-restart">↺ Replay all</button><button class="primary" id="wall-play" data-action="final-wall-play">▶ Play all videos</button></div></div><div class="final-grid-videos">${finalVideos.map((c,i)=>`<article class="final-tile" id="final-tile-${i}"><video class="wall-video" src="${escape(c.questionClip)}" ${c.poster?`poster="${escape(c.poster)}"`:''} muted playsinline loop preload="auto" aria-label="Video ${'ABCD'[i]}"></video><button class="final-tile-caption" data-final-reveal="${i}" aria-label="Reveal video ${'ABCD'[i]}"><span>${'ABCD'[i]}</span><strong id="final-title-${i}">Reveal &amp; play</strong><span class="final-reveal-icon" aria-hidden="true">♫</span></button></article>`).join('')}</div></section>`;
+}
+function syncFinalControls(state){
+  setText('#wall-play',state.playing?'Ⅱ Pause':'▶ Play all videos');
+  finalVideos.forEach((track,index)=>{
+    const revealed=state.revealed.includes(index),letter='ABCD'[index];
+    setText(`#final-title-${index}`,revealed?track.answer:'Reveal & play');
+    $(`#final-tile-${index}`)?.classList.toggle('is-revealed',state.active===index);
+    $(`[data-final-reveal="${index}"]`)?.setAttribute('aria-label',revealed?`Replay original song ${letter}`:`Reveal video ${letter}`);
+  });
+}
+function pauseFinalMedia(){finalPlayer?.pause();}
+function syncVideoSound(){finalPlayer?.setSound(mute,volume);}
+async function playFinalWall(restart=false){
+  try{await finalPlayer?.playAll(restart);}catch(error){notify(error.name==='NotAllowedError'?'Press Play all videos to start.':'A video could not start. Try Play all videos again.');}
+}
+async function revealFinalVideo(index){
+  try{await finalPlayer?.reveal(index);}catch(error){notify('The original song could not start. Press its reveal button to try again.');}
+}
+
 function render(){
+  finalPlayer?.dispose();finalPlayer=null;
+  if(screen==='final'&&!mainRoundComplete(game,mainClues))screen='board';
   // Keep the intro on the same audio element through cover and team setup.
   const keepIntro=['intro','setup'].includes(screen)&&isIntroMusic();
   if(!keepIntro)stop();
@@ -62,7 +85,12 @@ function render(){
     $('#setup-form .actions').append(button);
   }
   if(screen==='clue'){const c=clues.find(c=>c.id===game.active);setMedia(game.revealed?c.answerAudio:c.clueAudio);}
-  if(screen==='final'&&finalRevealed&&config.finalRound.audio)setMedia({src:config.finalRound.audio,loop:false});
+  if(screen==='final'){
+    setMedia(finalSlides[finalSlide].backingAudio);
+    const videos=[...document.querySelectorAll('.wall-video')];
+    finalPlayer=createFinalPlayer(videos,audio,finalVideos,syncFinalControls);syncVideoSound();
+    videos.forEach(video=>video.addEventListener('error',()=>notify('A video could not load. Reload the page to try again.')));
+  }
   syncAudio();
 }
 function setMedia(media){
@@ -91,24 +119,31 @@ function syncAudio(){
   document.body.classList.toggle('intro-dancing',isIntroMusic()&&!audio.paused&&!audio.ended&&!mute&&volume>0);
 }
 function updateSound(){$('#sound').textContent=mute?'Unmute':'Mute';$('#sound').setAttribute('aria-pressed',String(mute));$('#sound').setAttribute('aria-label',mute?'Unmute audio':'Mute audio');}
-function saveSound(){audio.muted=mute;audio.volume=volume;if($('#volume'))$('#volume').value=String(mute?0:Math.round(volume*100));if($('#volume-label'))$('#volume-label').textContent=`${mute?0:Math.round(volume*100)}%`;try{localStorage.setItem('hai-hukku-muted',String(mute));localStorage.setItem('hai-hukku-volume',String(volume));}catch{}updateSound();syncAudio();}
+function saveSound(){audio.muted=mute;audio.volume=volume;if($('#volume'))$('#volume').value=String(mute?0:Math.round(volume*100));if($('#volume-label'))$('#volume-label').textContent=`${mute?0:Math.round(volume*100)}%`;try{localStorage.setItem('hai-hukku-muted',String(mute));localStorage.setItem('hai-hukku-volume',String(volume));}catch{}updateSound();syncAudio();syncVideoSound();}
 function checkSound(){
+  pauseFinalMedia();
   soundSession={media:currentMedia,time:audio.currentTime,tested:false};
   const src=currentMedia?.src||clues[0].answerAudio.src;
   showDialog(`<h2>Let’s hear the music.</h2><p class="description">Test a song before the celebration begins.</p><div class="volume-row"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" step="1" value="${mute?0:Math.round(volume*100)}"><output id="volume-label">${mute?0:Math.round(volume*100)}%</output></div><button class="primary audio-test" id="sound-test" data-action="sound-test">Test question audio</button><p id="sound-state" class="sound-help" role="status">${mute?'Sound is muted. Raise the volume to hear the test.':'This plays the same audio used for the Actor $200 answer.'}</p><p class="sound-help">If you can see the timer moving but hear nothing, try the clip directly or open this game in Chrome or Safari.</p><div class="sound-links"><a href="${escape(new URL(src,import.meta.url).href)}" target="_blank" rel="noopener">Open current clip directly</a><a href="${escape(new URL('./',import.meta.url).href)}" target="_blank" rel="noopener">Open game in a new tab</a></div><div class="actions"><button data-action="close">Back to the celebration</button></div>`);
 }
 function changeScreen(next){screen=next;notify('');render();}
 function showDialog(html){dialog.innerHTML=html;dialog.showModal();}
-function beginNew(){game=createGame(setupNames.slice(0,setupCount));save();changeScreen('board');}
-function doAward(winners){const c=clues.find(c=>c.id===game.active);game=award(game,c.id,winners,clues);save();changeScreen('board');notify(winners.length?`${money(c.value)} awarded to ${game.teams.filter(t=>winners.includes(t.id)).map(t=>t.name).join(', ')}.`:'Clue marked played. No dollars awarded.');}
+function beginNew(){finalSlide=0;finalVideos=finalSlides[0]?.videos||[];game=createGame(setupNames.slice(0,setupCount));save();changeScreen('board');}
+function doAward(winners){const c=clues.find(c=>c.id===game.active);if(!c)return;game=award(game,c.id,winners,clues);save();changeScreen('board');notify(winners.length?`${money(c.value)} awarded to ${game.teams.filter(t=>winners.includes(t.id)).map(t=>t.name).join(', ')}.`:'Clue marked played. No dollars awarded.');}
 main.addEventListener('click',async e=>{
   const button=e.target.closest('button');if(!button)return;
   if(button.dataset.count){setupNames=Array.from({length:setupCount},(_,i)=>$(`#name-${i}`).value).concat(setupNames.slice(setupCount));setupCount=Number(button.dataset.count);render();return;}
+  if(button.dataset.finalStep!==undefined){
+    const next=finalSlide+Number(button.dataset.finalStep);
+    if(screen==='final'&&mainRoundComplete(game,mainClues)&&next>=0&&next<finalSlides.length){finalSlide=next;finalVideos=finalSlides[finalSlide].videos;render();await playFinalWall();}
+    return;
+  }
+  if(button.dataset.finalReveal!==undefined){if(mainRoundComplete(game,mainClues))await revealFinalVideo(Number(button.dataset.finalReveal));return;}
   if(button.dataset.clue){game.active=button.dataset.clue;game.revealed=Object.hasOwn(game.awards,game.active);selected=new Set(game.awards[game.active]||[]);save();changeScreen('clue');if(clues.find(c=>c.id===game.active).clueAudio&&!game.revealed)await play();return;}
   const action=button.dataset.action;
   if(action==='setup'){if(screen==='intro'&&!introPaused&&audio.paused)void play({autoplay:true});setupCount=config.defaultTeamCount;setupNames=[...config.defaultTeamNames];changeScreen('setup');}
   if(action==='home')changeScreen('intro');
-  if(action==='resume'){selected=new Set(game.awards[game.active]||[]);changeScreen(game.active?'clue':'board');}
+  if(action==='resume'){selected=new Set(game.awards[game.active]||[]);changeScreen(game.active?'clue':finalVideos.length&&mainRoundComplete(game,mainClues)?'final':'board');if(screen==='final')await playFinalWall();}
   if(action==='board'){game.active=null;game.revealed=false;save();changeScreen('board');}
   if(action==='results')changeScreen('results');
   if(action==='intro-audio'){if(!currentMedia)setMedia(deck.intro);audio.paused?await play():pause();}
@@ -121,8 +156,9 @@ main.addEventListener('click',async e=>{
   if(action==='no-winners')doAward([]);
   if(action==='undo'){game=undo(game);save();changeScreen('board');notify('Last award undone.');}
   if(action==='names'){showDialog(`<h2>Team names</h2><form id="names-form"><div class="name-grid">${game.teams.map(t=>`<div class="name-field"><label for="edit-${t.id}">${t.id.replace('-',' ').toUpperCase()}</label><input id="edit-${t.id}" name="${t.id}" value="${escape(t.name)}" required maxlength="32"></div>`).join('')}</div><div class="actions"><button type="button" data-action="close">Cancel</button><button class="primary" type="submit">Save names</button></div></form>`);}
-  if(action==='final'){selected=new Set();finalRevealed=false;changeScreen('final');}
-  if(action==='settle-final'){try{game=settleFinal(game,finalWagers,[...selected],clues);save();changeScreen('results');}catch(e){notify(e.message);}}
+  if(action==='final'){if(!mainRoundComplete(game,mainClues)){notify('Complete every main-board clue to unlock the Final Round.');return;}game.active=null;game.revealed=false;selected=new Set();save();changeScreen('final');await playFinalWall();}
+  if(action==='final-wall-play'){finalPlayer?.state.playing?pauseFinalMedia():await playFinalWall();}
+  if(action==='final-restart')await playFinalWall(true);
 });
 main.addEventListener('change',e=>{if(e.target.name==='winner'){e.target.checked?selected.add(e.target.value):selected.delete(e.target.value);if($('#award'))$('#award').disabled=!selected.size;}});
 main.addEventListener('input',e=>{if(e.target.id==='seek'&&Number.isFinite(audio.duration))audio.currentTime=Number(e.target.value)/100*audio.duration;});
@@ -132,16 +168,12 @@ main.addEventListener('submit',e=>{
     setupNames=Array.from({length:setupCount},(_,i)=>$(`#name-${i}`).value.trim()||`Team ${i+1}`);
     if(game&&Object.keys(game.awards).length)showDialog('<h2>Start a fresh game?</h2><p class="description">This replaces the saved board and scores in this browser.</p><div class="actions"><button data-action="close">Keep current game</button><button class="primary" data-action="new-confirm">Start new game</button></div>');else beginNew();
   }
-  if(e.target.id==='final-form'){
-    finalWagers=Object.fromEntries(game.teams.map(t=>[t.id,Number(e.target.elements[t.id].value)]));
-    main.innerHTML=`<section class="setup"><p class="eyebrow">FINAL JEOPARDY</p><h1>The final question</h1><div class="setup-card"><h2>${escape(config.finalRound.question)}</h2></div><button id="final-reveal" class="primary">Reveal answer</button></section>`;
-    $('#final-reveal').addEventListener('click',()=>{finalRevealed=true;render();if(config.finalRound.audio)play();});
-  }
+
 });
 dialog.addEventListener('click',async e=>{const action=e.target.closest('button')?.dataset.action;if(action==='close')dialog.close();if(action==='new-confirm'){dialog.close();beginNew();}if(action==='sound-test'){if(soundSession.tested&&!audio.paused){audio.pause();return;}mute=false;if(volume===0)volume=1;saveSound();if(!soundSession.tested){soundSession.tested=true;stop();setMedia(clues[0].answerAudio);}audio.currentTime=0;await play();}});
 dialog.addEventListener('input',e=>{if(e.target.id==='volume'){volume=Number(e.target.value)/100;mute=volume===0;$('#volume-label').textContent=`${Math.round(volume*100)}%`;saveSound();}});
 dialog.addEventListener('close',()=>{if(soundSession?.tested){const previous=soundSession;stop();if(previous.media){setMedia(previous.media);audio.currentTime=previous.time;}}soundSession=null;});
-document.addEventListener('click',e=>{if(e.target.closest('a[target="_blank"]'))audio.pause();});
+document.addEventListener('click',e=>{if(e.target.closest('a[target="_blank"]')){audio.pause();pauseFinalMedia();}});
 document.addEventListener('click',e=>{
   if(screen==='intro'&&introNeedsGesture&&!introPaused&&!dialog.open&&!e.target.closest('button,a,input,select,textarea'))void play({autoplay:true});
 });
@@ -153,15 +185,17 @@ $('#fullscreen').addEventListener('click',async()=>{try{document.fullscreenEleme
 document.addEventListener('fullscreenchange',()=>$('#fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen');
 for(const event of ['play','pause','timeupdate','loadedmetadata','ended','volumechange','waiting','playing'])audio.addEventListener(event,syncAudio);
 audio.addEventListener('error',()=>{syncAudio();if(audio.getAttribute('src'))notify('This clip could not load. Try Open audio separately; your scores are saved.');});
-document.addEventListener('keydown',e=>{if(dialog.open||/INPUT|TEXTAREA|BUTTON|SELECT/.test(e.target.tagName))return;if(e.code==='Space'&&currentMedia){e.preventDefault();if(!e.repeat)audio.paused?play():pause();}if(e.key==='Escape'&&screen==='clue'){game.active=null;game.revealed=false;save();changeScreen('board');}});
+document.addEventListener('keydown',e=>{if(dialog.open||/INPUT|TEXTAREA|BUTTON|SELECT|VIDEO/.test(e.target.tagName))return;if(screen==='final'&&e.code==='Space'){e.preventDefault();if(!e.repeat){finalPlayer?.state.playing?pauseFinalMedia():void playFinalWall();}return;}if(e.code==='Space'&&currentMedia){e.preventDefault();if(!e.repeat)audio.paused?play():pause();}if(e.key==='Escape'&&screen==='clue'){game.active=null;game.revealed=false;save();changeScreen('board');}});
+
 try{
   [deck,config]=await Promise.all(['deck.json','config.json'].map(async p=>{const r=await fetch(new URL(p,import.meta.url));if(!r.ok)throw new Error('Game files could not load.');return r.json();}));
-  clues=deck.categories.flatMap(c=>c.clues);
-  for(const clue of clues)Object.assign(clue,config.clueOverrides?.[clue.id]||{});
+  mainClues=deck.categories.flatMap(c=>c.clues);
+  for(const clue of mainClues)Object.assign(clue,config.clueOverrides?.[clue.id]||{});
+  finalSlides=finalSlidesFrom(config);finalVideos=finalSlides[0]?.videos||[];clues=mainClues;
+  if(new Set(clues.map(c=>c.id)).size!==clues.length)throw new Error('Every clue needs a unique ID.');
   if(![2,3,4].includes(config.defaultTeamCount))config.defaultTeamCount=3;
   config.defaultTeamNames=Array.from({length:4},(_,i)=>config.defaultTeamNames?.[i]||`Team ${i+1}`);
-  if(config.finalRound?.enabled&&(!config.finalRound.question?.trim()||!config.finalRound.answer?.trim()))config.finalRound.enabled=false;
-  try{game=restoreGame(localStorage.getItem(KEY),clues);}catch{}
+  try{game=restoreMainGame(localStorage.getItem(KEY),clues);}catch{}
   // Adopt the native intro player instead of pausing/reloading it on first render.
   // This also preserves playback that began while the question data was loading.
   if(audio.getAttribute('src')&&audio.src===new URL(deck.intro.src,import.meta.url).href){currentMedia=deck.intro;audio.loop=!!deck.intro.loop;}
