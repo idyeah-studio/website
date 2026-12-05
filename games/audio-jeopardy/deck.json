@@ -1,0 +1,492 @@
+{
+  "id": "hai-hukku-v1",
+  "title": "HAI HUKKU, HAI HUKKU",
+  "subtitle": "The Kumar Sanu music game",
+  "intro": {
+    "src": "media/intro-1.mp3",
+    "duration": 34.884,
+    "loop": false
+  },
+  "portraits": [
+    "media/kumar-sanu-1.png",
+    "media/kumar-sanu-2.png"
+  ],
+  "categories": [
+    {
+      "id": "actor",
+      "title": "ACTOR",
+      "clues": [
+        {
+          "id": "actor-200",
+          "value": 200,
+          "sourceSlide": 4,
+          "prompt": "AJAY DEVGN",
+          "answer": "Maine Pyar Tumhi Se Kiya Hai",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/actor-200-1.mp3",
+            "duration": 35.209,
+            "loop": false
+          }
+        },
+        {
+          "id": "actor-400",
+          "value": 400,
+          "sourceSlide": 5,
+          "prompt": "RISHI KAPOOR",
+          "answer": "Jab Se Tumko Dekha Hai",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/actor-400-1.mp3",
+            "duration": 23.98,
+            "loop": false
+          }
+        },
+        {
+          "id": "actor-600",
+          "value": 600,
+          "sourceSlide": 6,
+          "prompt": "GOVINDA",
+          "answer": "O Laal Dupatte Wali",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/actor-600-1.mp3",
+            "duration": 15.122,
+            "loop": false
+          }
+        },
+        {
+          "id": "actor-800",
+          "value": 800,
+          "sourceSlide": 7,
+          "prompt": "JEETENDRA",
+          "answer": "Aaine Ke Sau Tukde",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/actor-800-1.mp3",
+            "duration": 18.972,
+            "loop": false
+          }
+        },
+        {
+          "id": "actor-1000",
+          "value": 1000,
+          "sourceSlide": 8,
+          "prompt": "JACKIE SHROFF",
+          "answer": "Ek Baat Bataun",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/actor-1000-1.mp3",
+            "duration": 45.171,
+            "loop": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "actress",
+      "title": "ACTRESS",
+      "clues": [
+        {
+          "id": "actress-200",
+          "value": 200,
+          "sourceSlide": 10,
+          "prompt": "POOJA BHATT",
+          "answer": "Dil Hai Ke Manta Nahin",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/actress-200-1.mp3",
+            "duration": 33.181,
+            "loop": false
+          }
+        },
+        {
+          "id": "actress-400",
+          "value": 400,
+          "sourceSlide": 11,
+          "prompt": "KARISMA KAPOOR",
+          "answer": "Tumsa Koi Pyara",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/actress-400-1.mp3",
+            "duration": 24.788,
+            "loop": true
+          }
+        },
+        {
+          "id": "actress-600",
+          "value": 600,
+          "sourceSlide": 12,
+          "prompt": "SONALI BENDRE",
+          "answer": "Jo Haal Dil Ka",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/actress-600-1.mp3",
+            "duration": 26.397,
+            "loop": false
+          }
+        },
+        {
+          "id": "actress-800",
+          "value": 800,
+          "sourceSlide": 13,
+          "prompt": "RANI MUKHERJEE",
+          "answer": "Aankhon Se Tune Yeh Kya Keh Diya",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/actress-800-1.mp3",
+            "duration": 24.962,
+            "loop": false
+          }
+        },
+        {
+          "id": "actress-1000",
+          "value": 1000,
+          "sourceSlide": 14,
+          "prompt": "REEMA LAGOO",
+          "answer": "Aaj Hamare Dil Mein",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/actress-1000-1.mp3",
+            "duration": 29.706,
+            "loop": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "hey",
+      "title": "HEY… HEY",
+      "clues": [
+        {
+          "id": "hey-200",
+          "value": 200,
+          "sourceSlide": 16,
+          "prompt": "",
+          "answer": "Sochenge Tumhe Pyar",
+          "image": null,
+          "clueAudio": {
+            "src": "media/hey-200-1.mp3",
+            "duration": 23.986,
+            "loop": false
+          },
+          "answerAudio": {
+            "src": "media/hey-200-2.mp3",
+            "duration": 22.86,
+            "loop": false
+          }
+        },
+        {
+          "id": "hey-400",
+          "value": 400,
+          "sourceSlide": 17,
+          "prompt": "",
+          "answer": "Kitna Haseen Chehra",
+          "image": null,
+          "clueAudio": {
+            "src": "media/hey-400-1.mp3",
+            "duration": 25.549,
+            "loop": true
+          },
+          "answerAudio": {
+            "src": "media/hey-400-2.mp3",
+            "duration": 25.362,
+            "loop": true
+          }
+        },
+        {
+          "id": "hey-600",
+          "value": 600,
+          "sourceSlide": 18,
+          "prompt": "",
+          "answer": "Chand Sitare",
+          "image": null,
+          "clueAudio": {
+            "src": "media/hey-600-1.mp3",
+            "duration": 14.102,
+            "loop": true
+          },
+          "answerAudio": {
+            "src": "media/hey-600-2.mp3",
+            "duration": 28.911,
+            "loop": true
+          }
+        },
+        {
+          "id": "hey-800",
+          "value": 800,
+          "sourceSlide": 19,
+          "prompt": "",
+          "answer": "Dil Ka Aalam",
+          "image": null,
+          "clueAudio": {
+            "src": "media/hey-800-1.mp3",
+            "duration": 11.54,
+            "loop": true
+          },
+          "answerAudio": {
+            "src": "media/hey-800-2.mp3",
+            "duration": 41.074,
+            "loop": true
+          }
+        },
+        {
+          "id": "hey-1000",
+          "value": 1000,
+          "sourceSlide": 20,
+          "prompt": "",
+          "answer": "Mera Chand Mujhe Aaya Hai Nazar",
+          "image": null,
+          "clueAudio": {
+            "src": "media/hey-1000-1.mp3",
+            "duration": 17.315,
+            "loop": true
+          },
+          "answerAudio": {
+            "src": "media/hey-1000-2.mp3",
+            "duration": 23.74,
+            "loop": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "situation",
+      "title": "SITUATION",
+      "clues": [
+        {
+          "id": "situation-200",
+          "value": 200,
+          "sourceSlide": 22,
+          "prompt": "CHHED-CHHAAD",
+          "answer": "Lal Lal Honthon Pe",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/situation-200-1.mp3",
+            "duration": 50.412,
+            "loop": false
+          }
+        },
+        {
+          "id": "situation-400",
+          "value": 400,
+          "sourceSlide": 23,
+          "prompt": "BAARISH",
+          "answer": "Sunn Sunn Barsaat",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/situation-400-1.mp3",
+            "duration": 40.531,
+            "loop": false
+          }
+        },
+        {
+          "id": "situation-600",
+          "value": 600,
+          "sourceSlide": 24,
+          "prompt": "SHAADI",
+          "answer": "First Time Dekha",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/situation-600-1.mp3",
+            "duration": 46.3,
+            "loop": false
+          }
+        },
+        {
+          "id": "situation-800",
+          "value": 800,
+          "sourceSlide": 25,
+          "prompt": "STAGE PERFORMANCE",
+          "answer": "Dil Jigar Nazar Kya Hai",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/situation-800-1.mp3",
+            "duration": 37.709,
+            "loop": false
+          }
+        },
+        {
+          "id": "situation-1000",
+          "value": 1000,
+          "sourceSlide": 26,
+          "prompt": "HAWAS",
+          "answer": "Sarkai Lo Khatiya",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/situation-1000-1.mp3",
+            "duration": 29.079,
+            "loop": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "title": "WORDS",
+      "clues": [
+        {
+          "id": "words-200",
+          "value": 200,
+          "sourceSlide": 28,
+          "prompt": "TUM, PAAS, SAAMNE, KOI",
+          "answer": "Nazar Ke Saamne",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/words-200-1.mp3",
+            "duration": 26.026,
+            "loop": false
+          }
+        },
+        {
+          "id": "words-400",
+          "value": 400,
+          "sourceSlide": 29,
+          "prompt": "DENA, MERA, MUSHKIL, SAATH",
+          "answer": "Jab Koi Baat Bigad Jaaye",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/words-400-1.mp3",
+            "duration": 19.258,
+            "loop": false
+          }
+        },
+        {
+          "id": "words-600",
+          "value": 600,
+          "sourceSlide": 30,
+          "prompt": "CHALI, HUA, DEEWANA, MERA",
+          "answer": "Chura Ke Dil Mera",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/words-600-1.mp3",
+            "duration": 39.194,
+            "loop": false
+          }
+        },
+        {
+          "id": "words-800",
+          "value": 800,
+          "sourceSlide": 31,
+          "prompt": "PYAR, TERE, LADKI, DIL",
+          "answer": "Bholi Bhali Ladki",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/words-800-1.mp3",
+            "duration": 27.159,
+            "loop": false
+          }
+        },
+        {
+          "id": "words-1000",
+          "value": 1000,
+          "sourceSlide": 32,
+          "prompt": "AAYA, GHAR, TANHAI, MEIN",
+          "answer": "Barsaat Ke Mausam Mein",
+          "image": null,
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/words-1000-1.mp3",
+            "duration": 51.728,
+            "loop": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "picture",
+      "title": "PICTURE IT",
+      "clues": [
+        {
+          "id": "picture-200",
+          "value": 200,
+          "sourceSlide": 34,
+          "prompt": "",
+          "answer": "Raah Mein Unse Mulaqat",
+          "image": "media/picture-1.png",
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/picture-200-1.mp3",
+            "duration": 43.537,
+            "loop": false
+          }
+        },
+        {
+          "id": "picture-400",
+          "value": 400,
+          "sourceSlide": 35,
+          "prompt": "",
+          "answer": "Ab Tere Bin Jee Lenge",
+          "image": "media/picture-2.png",
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/picture-400-1.mp3",
+            "duration": 36.221,
+            "loop": false
+          }
+        },
+        {
+          "id": "picture-600",
+          "value": 600,
+          "sourceSlide": 36,
+          "prompt": "",
+          "answer": "Do Dil Mil Rahe Hain",
+          "image": "media/picture-3.png",
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/picture-600-1.mp3",
+            "duration": 44.438,
+            "loop": false
+          }
+        },
+        {
+          "id": "picture-800",
+          "value": 800,
+          "sourceSlide": 37,
+          "prompt": "",
+          "answer": "Tujhe Na Dekhun",
+          "image": "media/picture-4.png",
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/picture-800-1.mp3",
+            "duration": 40.938,
+            "loop": false
+          }
+        },
+        {
+          "id": "picture-1000",
+          "value": 1000,
+          "sourceSlide": 38,
+          "prompt": "",
+          "answer": "Baazigar O Baazigar",
+          "image": "media/picture-5.png",
+          "clueAudio": null,
+          "answerAudio": {
+            "src": "media/picture-1000-1.mp3",
+            "duration": 29.374,
+            "loop": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "defaultTeamCount": 3,
+  "defaultTeamNames": [
+    "Team 1",
+    "Team 2",
+    "Team 3",
+    "Team 4"
+  ],
+  "finalRound": {
+    "enabled": false,
+    "question": "",
+    "answer": "",
+    "audio": ""
+  },
+  "clueOverrides": {
+    "actor-1000": {
+      "prompt": "MITHUN CHAKRABORTY",
+      "answer": "Chori Chori Dil Tera",
+      "answerAudio": {
+        "src": "media/actor-800-mithun-reveal.mp3",
+        "duration": 29.976,
+        "loop": false
+      },
+      "audioSource": "https://music.apple.com/us/album/chori-chori-dil-tera/6820970302?i=6820970307&uo=4"
+    },
+    "actress-800": {
+      "prompt": "KAJOL",
+      "answer": "Yeh Kaali Kaali Aankhen",
+      "answerAudio": {
+        "src": "media/actress-800-kajol-reveal.mp3",
+        "duration": 29.962,
+        "loop": false
+      },
+      "audioSource": "https://music.apple.com/us/album/ye-kaali-kaali-aankhen/1125936444?i=1125937054&uo=4"
+    },
+    "actor-800": {
+      "prompt": "ANIL KAPOOR",
+      "answer": "Ek Ladki Ko Dekha To Aisa Laga",
+      "answerAudio": {
+        "src": "media/actor-1000-anil-ek-ladki.mp3",
+        "duration": 29.994,
+        "loop": false
+      },
+      "audioSource": "https://www.saregama.com/song/ek-ladki-ko-dekha_24713"
+    },
+    "words-200": {
+      "prompt": "DEEWANA, DEKHA, PYAAR, JAANA",
+      "answer": "Tujhe Dekha To",
+      "answerAudio": {
+        "src": "media/words-200-tujhe-reveal.mp3",
+        "duration": 29.952,
+        "loop": false
+      },
+      "audioSource": "https://music.apple.com/us/album/tujhe-dekha-to/1352481624?i=1352484512&uo=4"
+    },
+    "words-800": {
+      "prompt": "CHURANA, ZINDAGI, AANA, DHEERE",
+      "answer": "Dheere Dheere Se",
+      "answerAudio": {
+        "src": "media/words-800-dheere-reveal.mp3",
+        "duration": 29.976,
+        "loop": false
+      },
+      "audioSource": "https://music.apple.com/us/album/dheere-dhheere-se-meri-zindagi-mein-aana/1073377141?i=1073377447&uo=4"
+    },
+    "words-1000": {
+      "prompt": "KARTA, PAGAL, PYAAR, KITNA",
+      "answer": "Mera Dil Bhi Kitna Pagal Hai",
+      "answerAudio": {
+        "src": "media/words-1000-mera-reveal.mp3",
+        "duration": 29.962,
+        "loop": false
+      },
+      "audioSource": "https://music.apple.com/us/album/mera-dil-bhi-kitna-pagal-hai/1127721796?i=1127723103&uo=4"
+    },
+    "picture-800": {
+      "prompt": "",
+      "answer": "Aankhon Ki Gustakhiyan",
+      "image": "media/picture-800-aankhon.jpg",
+      "imageFit": "cover",
+      "answerAudio": {
+        "src": "media/picture-800-aankhon-reveal.mp3",
+        "duration": 29.976,
+        "loop": false
+      },
+      "audioSource": "https://music.apple.com/us/album/aankhon-ki-gustakhiyan/1120780912?i=1120781026&uo=4"
+    },
+    "picture-1000": {
+      "prompt": "",
+      "answer": "Humko Sirf Tumse Pyar Hai",
+      "image": "media/picture-1000-barsaat-couple.jpg",
+      "imageFit": "cover",
+      "answerAudio": {
+        "src": "media/picture-1000-barsaat-vocal-reveal.mp3",
+        "duration": 30.0,
+        "loop": false
+      },
+      "audioSource": "https://www.youtube.com/watch?v=Uk6CB2o2eY0&t=77"
+    },
+    "actress-600": {
+      "prompt": "RAVEENA TANDON",
+      "answer": "Is Tarah Aashiqui Ka",
+      "answerAudio": {
+        "src": "media/actress-600-raveena-vocal-reveal.mp3",
+        "duration": 30.0,
+        "loop": false
+      },
+      "audioSource": "https://www.youtube.com/watch?v=T7IZuj5fvYM&t=22"
+    },
+    "picture-200": {
+      "imageFit": "cover"
+    },
+    "picture-400": {
+      "imageFit": "cover"
+    },
+    "picture-600": {
+      "imageFit": "cover"
+    },
+    "situation-200": {
+      "answer": "Aankh Mare",
+      "answerAudio": {
+        "src": "media/situation-200-aankh-mare-reveal.mp3",
+        "duration": 30.0,
+        "loop": false
+      },
+      "audioSource": "https://www.youtube.com/watch?v=0h7PM11RKBU&t=58"
+    }
+  }
+}
