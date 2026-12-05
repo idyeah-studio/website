@@ -7,7 +7,7 @@
   <base href="/games/audio-jeopardy/">
   <link rel="preload" href="fonts/cormorant-garamond.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./game.css?v=20261204-4">
+  <link rel="stylesheet" href="./game.css?v=20261205-7">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to game</a>
@@ -15,8 +15,20 @@
   <main id="main" tabindex="-1"><p class="loading">Setting the stage…</p></main>
   <section id="scoreboard" class="scoreboard" aria-label="Team scores" hidden></section>
   <p id="status" class="status" role="status" aria-live="polite"></p>
-  <audio id="audio" preload="auto" playsinline></audio>
+  <audio id="audio" src="media/intro-1.mp3" autoplay preload="auto" playsinline></audio>
+  <script>
+    // Apply saved sound preferences before native autoplay, without waiting for
+    // the game module, fonts, artwork or question data to finish loading.
+    (() => {
+      const audio = document.getElementById('audio');
+      try {
+        audio.muted = localStorage.getItem('hai-hukku-muted') === 'true';
+        const volume = Number(localStorage.getItem('hai-hukku-volume') ?? 1);
+        if (Number.isFinite(volume)) audio.volume = Math.max(0, Math.min(1, volume));
+      } catch {}
+    })();
+  </script>
   <dialog id="dialog"></dialog>
-  <script type="module" src="./game.js?v=20261204-4"></script>
+  <script type="module" src="./game.js?v=20261205-7"></script>
 </body>
 </html>
