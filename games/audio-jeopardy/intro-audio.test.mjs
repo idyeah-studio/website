@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {mainRoundComplete, finalSlidesFrom, restoreMainGame, createFinalPlayer} from './final-round.mjs';
 
 const base = new URL('./', import.meta.url);
 const source = readFileSync(new URL('game.js', base), 'utf8')
-  .replace(/^import .*\n/, '')
+  .replace(/^import .*\n/gm, '')
   .replaceAll('import.meta.url', JSON.stringify(new URL('game.js', base).href));
 const deck = JSON.parse(readFileSync(new URL('deck.json', base)));
 const config = JSON.parse(readFileSync(new URL('config.json', base)));
@@ -37,14 +38,15 @@ async function start({playing = false, storedPause = false, rejectPlay = false} 
   const elements = new Map([['#audio', audio]]);
   const document = {
     querySelector(selector) {
+      if (selector === '#final-video') return null;
       if (!elements.has(selector)) elements.set(selector, element());
       return elements.get(selector);
     },
-    createElement: element, addEventListener() {}, body: element(),
+    querySelectorAll() {return [];}, createElement: element, addEventListener() {}, body: element(),
   };
   const storage = {getItem() { return null; }, setItem() {}};
   const context = vm.createContext({
-    document, URL, Intl, console,
+    document, URL, Intl, console, mainRoundComplete, finalSlidesFrom, restoreMainGame, createFinalPlayer,
     localStorage: storage,
     // A pause saved by an earlier version must not suppress a new visit.
     sessionStorage: {getItem() { return storedPause ? 'true' : null; }, setItem() {}},

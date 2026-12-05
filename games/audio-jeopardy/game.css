@@ -58,6 +58,27 @@ body[data-screen=intro].intro-dancing .cover-heart,body[data-screen=intro].intro
   85%{transform:translate(0,-1px) rotate(0)}
 }
 @media(prefers-reduced-motion:reduce){.couple-avatar{animation:none}}
+/* The unscored finale keeps four large videos on screen throughout. */
+body[data-screen=final]{min-width:1100px;min-height:650px;height:100svh;background:#030a14}
+body[data-screen=final] .topbar{height:64px;flex-shrink:0;max-width:none;padding:0 30px}
+body[data-screen=final] main{min-height:0;max-width:none;padding:12px 24px 10px;display:flex;flex-direction:column}
+.final-lobby{flex:1;min-height:0;display:flex;flex-direction:column}
+.final-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:12px}
+.final-head h1{font:500 34px/1.1 var(--display);margin:0;color:var(--gold)}
+.final-page{font:500 13px var(--body);color:var(--muted);margin-left:12px;white-space:nowrap}
+.final-navigation{display:flex;gap:6px;margin-right:8px}
+.final-head button{padding:9px 16px;font-size:12px}
+.final-grid-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;flex:1;min-height:0}
+.final-tile{position:relative;margin:0;background:#000;overflow:hidden;border:1px solid #8eabcc44;border-radius:6px;min-height:0;display:flex;flex-direction:column}
+.final-tile.is-revealed{border-color:var(--gold);box-shadow:0 0 0 1px #e7c88b66}
+.wall-video{width:100%;min-height:0;flex:1;display:block;object-fit:contain;background:#000}
+.final-tile-caption{position:absolute;left:10px;right:10px;bottom:10px;width:calc(100% - 20px);border:1px solid #e7c88b55;border-radius:5px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#07152aeb;backdrop-filter:blur(12px);opacity:0;transform:translateY(5px);pointer-events:none;transition:opacity .18s,transform .18s}
+.final-tile:hover .final-tile-caption,.final-tile:focus-within .final-tile-caption{opacity:1;transform:none;pointer-events:auto}.final-tile-caption:hover{background:#1a304bef}
+.final-tile-caption>span{font-size:11px;color:var(--gold);letter-spacing:1px}
+.final-tile-caption strong{font-size:14px;font-weight:500;letter-spacing:.4px}
+.final-tile.is-revealed .final-tile-caption strong{color:var(--gold)}
+body[data-screen=final] .status{flex-shrink:0;min-height:0;margin:0 24px 5px}
+body[data-screen=final] .status:empty{display:none}
 .picture-card{min-height:0}
 .picture-card .clue-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;margin:0 24px}
 .picture-card .clue-heading h1{margin:0;text-align:left}

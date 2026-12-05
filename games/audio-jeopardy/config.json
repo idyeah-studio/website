@@ -7,10 +7,203 @@
     "Team 4"
   ],
   "finalRound": {
-    "enabled": false,
-    "question": "",
-    "answer": "",
-    "audio": ""
+    "enabled": true,
+    "type": "video",
+    "slides": [
+      {
+        "backingAudio": {
+          "src": "media/final-backing-soldier.mp3",
+          "title": "Soldier Soldier",
+          "cast": [
+            "Bobby Deol",
+            "Preity Zinta"
+          ],
+          "duration": 32,
+          "loop": true,
+          "source": "https://www.youtube.com/watch?v=qwJxDcuW538",
+          "sourcePublisher": "Tips Official",
+          "start": 79.8
+        },
+        "videos": [
+          {
+            "id": "final-a",
+            "actor": "Akshay Kumar",
+            "answer": "Bholi Bhali Ladki",
+            "questionClip": "media/final-a-clue.mp4",
+            "answerClip": "media/final-a-original.mp4",
+            "poster": "media/final-a.jpg",
+            "source": "https://www.youtube.com/watch?v=S_WAxVIKrLo",
+            "sourcePublisher": "Tips Official",
+            "start": 30.4,
+            "duration": 30
+          },
+          {
+            "id": "final-b",
+            "actor": "Shah Rukh Khan",
+            "answer": "Is Pyar Se Meri Taraf Na Dekho",
+            "questionClip": "media/final-b-clue.mp4",
+            "answerClip": "media/final-b-original.mp4",
+            "poster": "media/final-b.jpg",
+            "source": "https://www.youtube.com/watch?v=DLYp9GWowYQ",
+            "sourcePublisher": "Red Chillies Entertainment",
+            "start": 34.5,
+            "duration": 30
+          },
+          {
+            "id": "final-c",
+            "actor": "Aamir Khan",
+            "answer": "Tu Pyar Hai Kisi Aur Ka",
+            "questionClip": "media/final-c-clue.mp4",
+            "answerClip": "media/final-c-original.mp4",
+            "poster": "media/final-c.jpg",
+            "source": "https://www.youtube.com/watch?v=47DstHmE-bE",
+            "sourcePublisher": "T-Series Bollywood Classics",
+            "start": 50.3,
+            "duration": 30
+          },
+          {
+            "id": "final-d",
+            "actor": "Govinda",
+            "answer": "Main Tujhko Bhaga Laya Hoon",
+            "questionClip": "media/final-d-clue.mp4",
+            "answerClip": "media/final-d-original.mp4",
+            "poster": "media/final-d.jpg",
+            "source": "https://www.youtube.com/watch?v=NZ4kiUyIDd4",
+            "sourcePublisher": "Tips Official",
+            "start": 39.3,
+            "duration": 30
+          }
+        ]
+      },
+      {
+        "backingAudio": {
+          "src": "media/final-backing-aaine.mp3",
+          "title": "Aaine Ke Sau Tukde",
+          "cast": [
+            "Jeetendra",
+            "Jaya Prada"
+          ],
+          "duration": 32,
+          "loop": true,
+          "source": "https://www.youtube.com/watch?v=VK2DqxOMecI",
+          "sourcePublisher": "Goldmines Gaane Sune Ansune",
+          "start": 95.2
+        },
+        "videos": [
+          {
+            "id": "final-2a",
+            "actor": "Shah Rukh Khan",
+            "answer": "Baazigar O Baazigar",
+            "questionClip": "media/final-2a-clue.mp4",
+            "answerClip": "media/final-2a-original.mp4",
+            "poster": "media/final-2a.jpg",
+            "source": "https://www.youtube.com/watch?v=PUO7_Gi6ipg",
+            "sourcePublisher": "Ishtar Music",
+            "start": 117.8,
+            "duration": 30
+          },
+          {
+            "id": "final-2b",
+            "actor": "Salman Khan",
+            "answer": "Teri Chunnariya",
+            "questionClip": "media/final-2b-clue.mp4",
+            "answerClip": "media/final-2b-original.mp4",
+            "poster": "media/final-2b.jpg",
+            "source": "https://www.youtube.com/watch?v=gEElhAFIg28",
+            "sourcePublisher": "Tips Official",
+            "start": 9.3,
+            "duration": 30
+          },
+          {
+            "id": "final-2c",
+            "actor": "Naseeruddin Shah",
+            "answer": "Barsaat Ke Mausam Mein",
+            "questionClip": "media/final-2c-clue.mp4",
+            "answerClip": "media/final-2c-original.mp4",
+            "poster": "media/final-2c.jpg",
+            "source": "https://www.youtube.com/watch?v=Q_cq8__k--M",
+            "sourcePublisher": "Tips Official",
+            "start": 15.8,
+            "duration": 30
+          },
+          {
+            "id": "final-2d",
+            "actor": "Anil Kapoor",
+            "answer": "Kuchh Na Kaho",
+            "questionClip": "media/final-2d-clue.mp4",
+            "answerClip": "media/final-2d-original.mp4",
+            "poster": "media/final-2d.jpg",
+            "source": "https://www.youtube.com/watch?v=G_9i_8sx1EM",
+            "sourcePublisher": "Saregama Music",
+            "start": 30.0,
+            "duration": 30
+          }
+        ]
+      },
+      {
+        "backingAudio": {
+          "src": "media/actor-1000-anil-ek-ladki.mp3",
+          "duration": 29.994,
+          "loop": true,
+          "title": "Ek Ladki Ko Dekha To Aisa Laga",
+          "cast": [
+            "Anil Kapoor",
+            "Manisha Koirala"
+          ],
+          "source": "https://www.saregama.com/song/ek-ladki-ko-dekha_24713"
+        },
+        "videos": [
+          {
+            "id": "final-3a",
+            "actor": "Shah Rukh Khan",
+            "answer": "Ladki Badi Anjani Hai",
+            "questionClip": "media/final-3a-clue.mp4",
+            "answerClip": "media/final-3a-original.mp4",
+            "poster": "media/final-3a.jpg",
+            "source": "https://www.youtube.com/watch?v=WlWlGlvN4L4",
+            "sourcePublisher": "Sony Music India",
+            "start": 18.5,
+            "duration": 30
+          },
+          {
+            "id": "final-3b",
+            "actor": "Aamir Khan",
+            "answer": "Aankhon Se Tune Kya Keh Diya",
+            "questionClip": "media/final-3b-clue.mp4",
+            "answerClip": "media/final-3b-original.mp4",
+            "poster": "media/final-3b.jpg",
+            "source": "https://www.youtube.com/watch?v=RlSRxyxFwXI",
+            "sourcePublisher": "Bollywood Hits",
+            "start": 41.8,
+            "duration": 30
+          },
+          {
+            "id": "final-3c",
+            "actor": "Saif Ali Khan",
+            "answer": "Paas Woh Aane Lage",
+            "questionClip": "media/final-3c-clue.mp4",
+            "answerClip": "media/final-3c-original.mp4",
+            "poster": "media/final-3c.jpg",
+            "source": "https://www.youtube.com/watch?v=plB0ytzIlqI",
+            "sourcePublisher": "Ishtar Music",
+            "start": 46.0,
+            "duration": 30
+          },
+          {
+            "id": "final-3d",
+            "actor": "Sanjay Dutt",
+            "answer": "Rehne Ko Ghar Nahin",
+            "questionClip": "media/final-3d-clue.mp4",
+            "answerClip": "media/final-3d-original.mp4",
+            "poster": "media/final-3d.jpg",
+            "source": "https://www.youtube.com/watch?v=QdiDIe8MVz0",
+            "sourcePublisher": "T-Series",
+            "start": 23.0,
+            "duration": 30
+          }
+        ]
+      }
+    ]
   },
   "clueOverrides": {
     "actor-1000": {
