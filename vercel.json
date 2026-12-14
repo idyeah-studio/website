@@ -52,6 +52,15 @@
       "continue": true
     },
     {
+      "src": "/projects/(.*)",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Referrer-Policy": "no-referrer",
+        "Cache-Control": "no-store"
+      },
+      "continue": true
+    },
+    {
       "src": "/(.*)",
       "has": [
         {
