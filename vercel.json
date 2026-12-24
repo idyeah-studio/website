@@ -278,10 +278,24 @@
       }
     },
     {
+      "src": "/magazine/liquid-ui-story(?:\\.html)?",
+      "status": 308,
+      "headers": {
+        "Location": "/proof/liquid-ui"
+      }
+    },
+    {
       "src": "/magazine/simcomm-story(?:\\.html)?",
       "status": 308,
       "headers": {
-        "Location": "/proof/simcomm"
+        "Location": "/proof"
+      }
+    },
+    {
+      "src": "/proof/simcomm(?:\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/proof"
       }
     },
     {

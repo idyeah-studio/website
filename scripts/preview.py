@@ -55,7 +55,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
                 self.send_error(404)
                 return None
             pages = {'index', 'inside', 'services', 'mosaix-story', 'rialty-story',
-                     'ionate-story', 'simcomm-story', 'stealth-story', 'vishal',
+                     'ionate-story', 'liquid-ui-story', 'stealth-story', 'vishal',
                      'products-study', 'crit-audit', 'diya',
                      'off-idyeah', 'off-001', 'off-002', 'off-003', 'off-004', 'off-005',
                      'off-006', 'off-007', 'off-008', 'off-009', 'proof', 'firecracker-story',
