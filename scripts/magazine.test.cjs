@@ -3,7 +3,7 @@ const products=[
  {name:'crit-audit',route:'/products/crit8',label:'Crit8',folio:22},
  {name:'diya',route:'/products/diya',label:'DIYA',folio:23},
 ];
-const pages=['index','services','proof','mosaix-story','rialty-story','ionate-story','simcomm-story','stealth-story','firecracker-story','vishal',...products.map(product=>product.name)];
+const pages=['index','services','proof','mosaix-story','rialty-story','ionate-story','liquid-ui-story','stealth-story','firecracker-story','vishal',...products.map(product=>product.name)];
 const routes=JSON.parse(fs.readFileSync('vercel.json','utf8')).routes;
 const publicPages=JSON.parse(fs.readFileSync('scripts/public-pages.json','utf8'));
 const routeFor=n=>n==='index'?'/':Object.keys(publicPages).find(k=>publicPages[k]===`/magazine/${n}.html`);
@@ -173,10 +173,10 @@ test('Proof is a published landing page and every client links to its case study
  assert.ok(!routes.some(r=>r.src==='/proof/?'&&r.status===308));
  const s=read('proof');
  assert.ok(!s.includes('palette-nav'));
- for(const client of ['mosaix','rialty','ionate','simcomm','configuratori','firecracker']){
+ for(const client of ['mosaix','rialty','ionate','liquid-ui','configuratori','firecracker']){
   assert.ok(s.includes(`href="/proof/${client}"`),client);
  }
- for(const name of ['mosaix-story','rialty-story','ionate-story','simcomm-story','stealth-story']){
+ for(const name of ['mosaix-story','rialty-story','ionate-story','liquid-ui-story','stealth-story']){
   assert.ok(read(name).includes('class="case-pills-label" href="/proof"'),name);
   assert.ok(read(name).includes('href="/proof/firecracker"'),name);
  }
