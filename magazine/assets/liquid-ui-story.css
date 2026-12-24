@@ -1,0 +1,50 @@
+/* One statement above a filmstrip: the showreel, then four app screens at the same height. */
+.liquid-story{--case-accent:#1a6dcc}
+.liquid-spread{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);min-height:0;padding-bottom:2dvh}
+/* A little air above the intro; the heading lines up with the logos on the other case studies. */
+.liquid-story .liquid-intro.case-intro{display:flex;align-items:center;justify-content:flex-start;gap:36px;padding-top:7.5dvh}
+.liquid-logo{display:block;width:150px;height:auto}
+.liquid-story .liquid-intro .case-heading{padding-left:36px;border-left:1px solid #dedad5;max-width:620px}
+.liquid-story .liquid-intro .case-heading p{max-width:480px;text-wrap:balance}
+.liquid-strip{container-type:inline-size;align-self:center;min-height:0;min-width:0}
+.liquid-row{--h:min(46dvh,calc((100cqw - 80px) / 3.676));display:flex;align-items:flex-start;gap:20px}
+.liquid-reel{flex:none;width:calc(var(--h) * 16 / 9)}
+.liquid-film{position:relative;width:100%;aspect-ratio:16/9;border:1px solid #ebe7ed;border-radius:3px;overflow:hidden;background:#f5f4f1}
+.liquid-film video{display:block;width:100%;height:100%;object-fit:contain}
+.liquid-story .liquid-film .liquid-reel-poster{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.liquid-reel-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;background:transparent;cursor:pointer}
+.liquid-reel-play span{display:grid;place-items:center;width:48px;height:48px;border:1px solid #ffffff75;border-radius:50%;background:#302d32e6;box-shadow:0 3px 25px #0003;transition:background .18s,transform .18s}
+.liquid-reel-play svg{width:20px;height:20px;fill:#fff}
+.liquid-reel-play:hover span{background:#302d32;transform:scale(1.06)}
+.liquid-story .phone-plate{flex:none;display:block;width:calc(var(--h) * 820 / 1728);min-width:0;text-align:left;cursor:zoom-in}
+.liquid-story .phone-plate img{display:block;width:100%;height:auto;aspect-ratio:820/1728;transition:filter .18s}
+.liquid-story .phone-plate:hover img{filter:brightness(.96)}
+.liquid-story .slide-caption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:9px;font:12px/1.3 CaseSans,Arial,sans-serif;color:#736b67}
+.liquid-story .slide-caption b{font-weight:400;color:#332e2c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.liquid-story .slide-caption span{flex:none;font-size:10px;color:#948a83}
+.liquid-story .detail-viewport{display:flex;align-items:center;justify-content:center;padding:16px;background:#fff}
+.liquid-story .detail-viewport img{width:auto;height:100%;min-width:0;max-width:100%;max-height:100%;object-fit:contain}
+
+/* The phone captions are narrow: keep the title, drop the screen number when space is tight. */
+@container (max-width:1180px){.liquid-story .phone-plate .slide-caption span{display:none}}
+@media(orientation:landscape) and (max-height:650px){
+ .liquid-story .liquid-intro.case-intro{gap:26px}
+ .liquid-story .liquid-intro .case-heading{padding-left:26px}
+ .liquid-row{gap:14px;--h:min(52dvh,calc((100cqw - 56px) / 3.676))}
+ .liquid-story .slide-caption{margin-top:6px;font-size:11px}
+}
+@media(max-width:1024px) and (orientation:portrait){
+ .liquid-spread{display:flex;flex-direction:column;gap:0;padding-bottom:0}
+ .liquid-story .liquid-intro.case-intro{flex-direction:column;align-items:flex-start;gap:26px;padding:32px 0 28px}
+ .liquid-story .liquid-intro .case-heading{padding:0;border:0;width:100%}
+ .liquid-logo{width:124px}
+ .liquid-strip{align-self:stretch}
+ .liquid-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}
+ .liquid-reel{grid-column:1/-1;width:100%}
+ .liquid-story .phone-plate{width:100%}
+ .liquid-story .slide-caption{font-size:13px;margin-top:12px}
+ .liquid-story .slide-caption span{font-size:11px}
+ .liquid-story .phone-plate .slide-caption span{display:none}
+ .liquid-story .detail-viewport{display:block;padding:12px;overflow:auto}
+ .liquid-story .detail-viewport img{width:min(100%,440px);height:auto;max-height:none;margin:0 auto}
+}

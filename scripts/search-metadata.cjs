@@ -30,7 +30,7 @@ const copy = {
   },
   '/proof': {
     title: 'Product Audit & Design Case Studies · idyeah',
-    description: 'Selected work for Mosaix, Rialty, Ionate, SimComm, Configuratori, and FirecrackerPR: product audits, product design, brand communication, and pitch decks.',
+    description: 'Selected work for Mosaix, Rialty, Ionate, Liquid UI, Configuratori, and FirecrackerPR: product audits, product design, brand communication, and pitch decks.',
   },
   '/proof/mosaix': {
     title: 'Mosaix · Product Audit & Onboarding Design · idyeah',
@@ -44,9 +44,9 @@ const copy = {
     title: 'Ionate MIRA · Product Design & Storytelling · idyeah',
     description: 'Product design, naming, and storytelling for MIRA, Ionate’s legacy modernization agent. Explore the product film, design work, and CEO feedback.',
   },
-  '/proof/simcomm': {
-    title: 'SimComm · Audit & Corporate Deck Design · idyeah',
-    description: 'A corporate deck shaped by an audit, making SimComm’s platform expertise clear. Explore the narrative, presentation design, and selected slides.',
+  '/proof/liquid-ui': {
+    title: 'Liquid UI · iOS Trial & Conversion Design · idyeah',
+    description: 'Trial-to-license design for Liquid UI’s iOS app, turning an SAP demo into qualified leads. Explore the showreel and the app screens.',
   },
   '/proof/configuratori': {
     title: 'Configuratori · B2B Brand & Product Experience Audit · idyeah',
@@ -64,7 +64,7 @@ const cases = [
   { slug: 'mosaix', client: 'Mosaix', image: '/magazine/assets/mosaix/showreel-poster.webp' },
   { slug: 'rialty', client: 'Rialty', image: '/magazine/assets/rialty/showreel-poster.webp' },
   { slug: 'ionate', client: 'Ionate', image: '/assets/idyeah/work/mira-action-poster.jpg' },
-  { slug: 'simcomm', client: 'SimComm', image: '/magazine/assets/simcomm-slide-2.webp' },
+  { slug: 'liquid-ui', client: 'Liquid UI', image: '/magazine/assets/liquid-ui/showreel-poster.webp' },
   { slug: 'configuratori', client: 'Configuratori', image: '/magazine/assets/configuratori-audit-cover.webp' },
   { slug: 'firecracker', client: 'FirecrackerPR', image: '/magazine/assets/firecracker/showreel-poster.webp' },
 ];

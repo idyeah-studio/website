@@ -3,7 +3,7 @@
 Branch: codex/magazine-website. No deployment or root-site replacement performed.
 
 ## Journey
-Cover → Inside → Practice → Mosaix → Rialty → Ionate → SimComm → Stealth → Person → keya → Alchemy → Crit iOS → Crit Figma → Wabi → Cover.
+Cover → Inside → Practice → Mosaix → Rialty → Ionate → Liquid UI → Stealth → Person → keya → Alchemy → Crit iOS → Crit Figma → Wabi → Cover.
 
 Each folded front uses the current page paper color. The reverse uses ivory or vermilion; the exposed corner previews the next page's background. Geometry remains the approved cylindrical bend.
 
