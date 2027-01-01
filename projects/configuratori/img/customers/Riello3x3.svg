@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="91.646843mm"
+   height="33.087761mm"
+   viewBox="0 0 91.646843 33.087761"
+   version="1.1"
+   id="svg2454"
+   inkscape:version="1.0.2 (e86c870879, 2021-01-15, custom)"
+   sodipodi:docname="Riello3x3.svg">
+  <defs
+     id="defs2448" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.35"
+     inkscape:cx="671.31485"
+     inkscape:cy="-240.20842"
+     inkscape:document-units="mm"
+     inkscape:current-layer="layer1"
+     inkscape:document-rotation="0"
+     showgrid="false"
+     inkscape:window-width="1406"
+     inkscape:window-height="1040"
+     inkscape:window-x="2102"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0" />
+  <metadata
+     id="metadata2451">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Livello 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(71.785388,-151.24562)">
+    <g
+       style="font-style:normal;font-weight:400;font-size:12px;font-family:dialog;display:inline;fill:#013171;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="g824-1"
+       stroke-miterlimit="10"
+       font-style="normal"
+       font-weight="400"
+       font-size="12"
+       display="inline"
+       transform="matrix(0.09321935,0,0,0.09321935,-71.714551,151.1406)">
+      <g
+         id="g2384"
+         transform="translate(-25.6288,-20.3305)">
+        <path
+           style="fill:#cd000b"
+           inkscape:connector-curvature="0"
+           d="M 112.511,107 H 202.755 293 v 90.748 90.748 L 202.451,197.998 111.901,107.5 109.86,110 Z M 935.5,296.508 c -8.988,-1.877 -12.566,-3.326 -19.32,-7.823 -8.669,-5.774 -18.437,-17.624 -20.76,-25.188 -0.668,-2.177 -0.995,1.312 -1.195,12.753 L 893.949,292 H 854.975 816 V 200.5 109 h 23.5 23.5 v 72.5 72.5 h 14.25 l 14.25,0.001 -0.284,-51.983 c -0.276,-50.48 -0.223,-52.183 1.829,-58.941 2.445,-8.048 7.489,-16.912 12.768,-22.435 4.144,-4.336 13.596,-11.642 15.061,-11.642 0.528,0 1.109,-0.362 1.293,-0.803 0.183,-0.442 3.496,-1.792 7.361,-3 5.799,-1.813 9.42,-2.197 20.703,-2.197 7.521,0 14.709,0.392 15.972,0.872 1.263,0.48 4.097,1.444 6.297,2.144 11.562,3.675 24.905,16.323 30.88,29.27 4.42,9.574 4.62,12.385 4.62,64.714 0,54.122 -0.12,55.582 -5.67,66.924 -3.192,6.538 -4.254,7.956 -11.33,15.132 -13.094,13.28 -34.468,18.845 -55.5,14.452 z m 21.89,-39.6 c 5.555,-4.37 5.61,-4.93 5.61,-57.376 0,-51.478 -0.003,-51.51 -4.952,-55.989 -2.917,-2.639 -10.62,-3.228 -14.549,-1.112 -6.531,3.517 -6.499,3.23 -6.499,58.169 0,35.579 0.326,50.147 1.157,51.716 0.637,1.201 2.324,3.196 3.75,4.433 3.538,3.068 11.679,3.151 15.483,0.159 z M 423,200.5 V 109 h 42.104 42.104 l 7.146,3.729 C 532.551,122.225 541,136.103 541,156.5 c 0,19.14 -7.683,33.767 -22.748,43.309 -4.1,2.597 -5.337,4.191 -3.252,4.191 5.356,10.13 10.697,21.535 15.766,32.167 0.421,0.183 6.834,12.483 14.25,27.333 l 13.484,27 0.255,-90.75 0.256,-90.75 H 581.505 604 v 91.5 91.5 l -45.75,-0.073 -45.75,-0.074 -11.75,-23.739 C 493.597,252.19 485.334,236.94 477.754,221.02 L 468.5,202.539 468.24,247.27 467.979,292 H 445.49 423 Z m 56.5,-5.074 c 5.345,-2.226 7.349,-4.728 10.482,-13.084 1.596,-4.255 1.519,-23.258 -0.112,-28.041 C 486.879,145.535 481.996,142 472.878,142 H 468 v 28.012 28.012 l 4.25,-0.674 c 2.337,-0.371 5.6,-1.236 7.25,-1.924 z M 624.76,200.5 625.021,109 H 671.01 717 V 125.5 142 H 693.5 670 v 19.5 19.5 h 21.5 21.5 v 17 17 H 691.5 670 v 19.5 19.5 h 24.5 24.5 v 19 19 H 671.75 624.5 Z m 104.24,0 V 109 h 23.5 23.5 v 72.5 72.5 h 15.5 15.5 v 19 19 h -39 -39 z"
+           id="path2388-8" />
+      </g>
+      <ellipse
+         style="display:inline;overflow:visible;visibility:visible;opacity:1;fill:none;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:1.505;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         cx="181.291"
+         cy="158.686"
+         rx="98.320099"
+         ry="98.734901"
+         id="path2381-8"
+         stroke-miterlimit="4"
+         visibility="visible"
+         display="inline"
+         overflow="visible"
+         transform="matrix(1.80405,0,0,1.78387,-149.086,-104.476)" />
+      <ellipse
+         style="display:inline;overflow:visible;visibility:visible;opacity:1;fill:none;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.64523;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         cx="190.00301"
+         cy="176.52499"
+         rx="115.329"
+         ry="119.063"
+         id="path3153"
+         stroke-miterlimit="4"
+         visibility="visible"
+         display="inline"
+         overflow="visible"
+         transform="matrix(1.42543,0,0,1.38073,-92.8633,-65.5486)" />
+      <ellipse
+         style="display:inline;overflow:visible;visibility:visible;opacity:1;fill:none;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:5.01791;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         cx="196.64"
+         cy="174.036"
+         rx="115.329"
+         ry="114.084"
+         id="path3155"
+         stroke-miterlimit="4"
+         visibility="visible"
+         display="inline"
+         overflow="visible"
+         transform="matrix(1.30092,0,0,1.30056,-77.8407,-48.9899)" />
+      <ellipse
+         style="display:inline;overflow:visible;visibility:visible;opacity:1;fill:none;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:7.19395;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         cx="202.033"
+         cy="181.918"
+         rx="109.106"
+         ry="112.84"
+         id="path3157"
+         stroke-miterlimit="4"
+         visibility="visible"
+         display="inline"
+         overflow="visible"
+         transform="matrix(1.22216,0,0,1.17804,-69.7744,-36.5376)" />
+    </g>
+  </g>
+</svg>
