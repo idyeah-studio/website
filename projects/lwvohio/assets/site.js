@@ -253,3 +253,51 @@
     if (row) choose(list[+row.getAttribute("data-i")]);
   });
 })();
+
+/* ---------- the map of Leagues: the name of a dot, beside it ---------- */
+(function () {
+  var map = document.querySelector(".league-map");
+  if (!map) return;
+  var label = map.querySelector(".map-label");
+  [].forEach.call(map.querySelectorAll("title"), function (t) { t.parentNode.removeChild(t); });
+  function show(e) {
+    var a = e.target.closest("a");
+    if (!a) return;
+    label.textContent = a.getAttribute("data-name");
+    label.style.left = a.getAttribute("data-x") + "%";
+    label.style.top = a.getAttribute("data-y") + "%";
+    label.hidden = false;
+  }
+  function hide() { label.hidden = true; }
+  /* a name in the list and its dot answer each other */
+  var names = document.getElementById("league-names");
+  function pair(el, on) {
+    var n = el.getAttribute("data-name"), dot, item;
+    [].forEach.call(map.querySelectorAll("a"), function (a) { if (a.getAttribute("data-name") === n) dot = a; });
+    if (names) [].forEach.call(names.querySelectorAll("a"), function (a) { if (a.getAttribute("data-name") === n) item = a; });
+    if (dot) dot.classList.toggle("on", on);
+    if (item) item.classList.toggle("on", on);
+    return dot;
+  }
+  function over(e) { var a = e.target.closest("a"); if (a) pair(a, true); }
+  function out(e) { var a = e.target.closest("a"); if (a) pair(a, false); }
+  ["mouseover", "focusin"].forEach(function (t) { map.addEventListener(t, over); });
+  ["mouseout", "focusout"].forEach(function (t) { map.addEventListener(t, out); });
+  if (names) {
+    ["mouseover", "focusin"].forEach(function (t) { names.addEventListener(t, function (e) {
+      var a = e.target.closest("a"), dot = a && pair(a, true);
+      if (dot) show({ target: dot });
+    }); });
+    ["mouseout", "focusout"].forEach(function (t) { names.addEventListener(t, function (e) { out(e); hide(); }); });
+    /* on a phone the list starts short */
+    var more = document.querySelector(".names-more"), small = window.matchMedia("(max-width: 760px)");
+    if (more && small.matches) {
+      names.classList.add("short"); more.hidden = false;
+      more.addEventListener("click", function () { names.classList.remove("short"); more.hidden = true; var f = names.querySelectorAll("a")[6]; if (f) f.focus(); });
+    }
+  }
+  map.addEventListener("mouseover", show);
+  map.addEventListener("focusin", show);
+  map.addEventListener("mouseout", hide);
+  map.addEventListener("focusout", hide);
+})();
